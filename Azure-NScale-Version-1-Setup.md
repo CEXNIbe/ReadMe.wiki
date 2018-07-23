@@ -108,7 +108,7 @@ scp -i ~/keys/uat-nscale-key ./container-run.sh cexadministrator@<destination_ip
 ```
 
 - SSH into Service host
-- Set vairbles in `server.env`
+- Set variables in `server.env`
 - exit
 - `make build`
 - `make deploy`
