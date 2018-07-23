@@ -61,8 +61,7 @@ make setup
         "ipAddress": "<service_host_ip>"
       },
       "db": {
-        "ipAddress": "<db_host_ip>",
-        "ipDbAddress": "<set_db_host>"
+        "ipAddress": "<db_host_ip>"
       }
     }
   },
