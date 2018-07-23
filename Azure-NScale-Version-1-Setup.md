@@ -1,0 +1,113 @@
+### Azure Deploying NSCale version 1
+
+#### Guide
+- Follow [this](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup) deployment guideline
+
+#### Step by step walkthrough
+- Clone nscale repo
+```bash
+cd ~/deploy
+git clone git@github.com:i-Sight/nscale-config.git <project name>
+```
+
+##### Setup project configurations
+```bash
+cd <project name>
+# this will bring up the files you need to edit in vim
+make setup
+```
+###### `sys-config.json`
+- Set the values below
+- Delete the `canary` field
+
+```json
+{
+  "system": {
+      "name": "<project_name>",
+      "namespace": "<project_name>",
+      "id": "<generate_uuid>"
+  },
+  "containers": {
+      "server": {
+          "tag": "<set_tag>",
+          "path": "git@github.com:i-Sight/config_<project_name>_v5.git"
+      }
+  },
+  "machines": {
+    "defaults": {
+      "nscale": {
+        "minDiskSpaceGB" : "6.5"
+      },
+      "service": {
+        "identityFile": "/home/cexadministrator/keys/uat-nscale-key",
+        "user": "cexadministrator",
+        "homePath": "/home/cexadministrator",
+        "minDiskSpaceGB": "6.5"
+      },
+      "db": {
+        "esHeapSize": "512m",
+        "identityFile": "/home/cexadministrator/keys/uat-nscale-key",
+        "user": "cexadministrator",
+        "homePath": "/home/cexadministrator",
+        "minDiskSpaceGB": "6.5",
+        "ipDbAddress": "<set_db_host>"
+      }
+    },
+    "uat": {
+      "service": {
+        "serverName": "<service_host_ip>",
+        "certFile": "star_i-sightuat_com.pem",
+        "keyFile": "i-sightuat_com.key",
+        "ipAddress": "<service_host_ip>"
+      },
+      "db": {
+        "ipAddress": "<db_host_ip>",
+        "ipDbAddress": "<set_db_host>"
+      }
+    }
+  },
+  "template": {
+    "name": "amazon"
+  }
+}
+```
+
+###### `config.js`
+- Set the values below
+- Delete the `canary` field
+```javascript
+module.exports = {
+        identityFile: '/home/cexnscaleadmin/keys/stage/stage_nscale',
+        user: 'cexstageadmin'
+};
+```
+
+###### `Makefile`
+- Set `ENV?=uat`
+
+##### Validate & Build
+```bash
+make validate
+make link
+# Check link
+nscale system list
+make compile
+# Copy keys from another project
+cp -R ~/deploy/<sample>/workspace/config_<sample>_v5/keys/ ./workspace/config_<project_name>_v5/keys/
+```
+
+###### Setup Service HOST
+- Secure copy files over
+- SSH into Service host
+- Set vairbles in `server.env`
+- exit
+- `make build`
+- `make deploy`
+- `make ssh`
+- `./container-run.sh make setup`
+- `./container-run.sh make create-sample-users`
+
+
+##### SSH into Service & DB Box
+- Service Host `make ssh`
+- DB Host `make ssh MACHINE=db`
