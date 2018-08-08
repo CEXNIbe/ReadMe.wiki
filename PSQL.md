@@ -2,6 +2,10 @@
 ```bash
 pg_dump -h localhost -U postgres -d isight --table=<table_name> --data-only --column-inserts  > /path/file.sql
 ```
+#### Backing up / Copying a database
+```bash
+psql -h localhost -U postgres -d isight > /path/file.sql
+```
 #### Run SQL File
 ```bash
 psql -h localhost -U postgres -d isight < /path/file.sql
