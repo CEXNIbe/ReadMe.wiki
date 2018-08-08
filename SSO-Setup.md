@@ -1,6 +1,6 @@
 ## SSO Setup
 
-Following this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pages/108989269/SSO+Documentation)
+Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pages/108989269/SSO+Documentation)
 
 ## Create logs in containers before testing out SSO
 * Docker exec into container
