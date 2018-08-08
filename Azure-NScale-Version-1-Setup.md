@@ -1,4 +1,4 @@
-### Azure Deploying NSCale version 1
+### Azure Deploying NScale version 1
 
 #### Guide
 - Follow [this](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup) deployment guideline
