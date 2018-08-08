@@ -12,7 +12,7 @@ pg_dump -h localhost -U postgres isight -t <table_name> --schema-only
 ```
 
 ### SCP
-Prod
+#### AWS Prod
 ```bash
 mkdir temp
 cd temp
@@ -29,7 +29,7 @@ cd ..
 rm -rf temp
 ```
 
-UAT
+#### AWS UAT
 ```bash
 mkdir temp
 cd temp
@@ -41,6 +41,23 @@ scp -i ~/keys/stage/stage_nscale cexstageadmin@<old_service_host>:/home/cexstage
 scp -r -i ~/keys/stage/stage_nscale ./cert/ cexstageadmin@<new_service_host>:/home/cexstageadmin/
 scp -i ~/keys/stage/stage_nscale ./server.env cexstageadmin@<new_service_host>:/home/cexstageadmin/
 scp -i ~/keys/stage/stage_nscale ./container-run.sh cexstageadmin@<new_service_host>:/home/cexstageadmin/
+
+cd ..
+rm -rf temp
+```
+
+#### AZURE UAT
+```bash
+mkdir temp
+cd temp
+
+scp -r -i /home/cexadministrator/keys/uat-nscale-key cexadministrator@<old_ip>:/home/cexadministrator/cert/ ./
+scp -i /home/cexadministrator/keys/uat-nscale-key cexadministrator@<old_ip>:/home/cexadministrator/server.env ./
+scp -i /home/cexadministrator/keys/uat-nscale-key cexadministrator@<old_ip>:/home/cexadministrator/container-run.sh ./
+
+scp -r -i /home/cexadministrator/keys/uat-nscale-key ./cert/ cexadministrator@<new_ip>:/home/cexadministrator/
+scp -i /home/cexadministrator/keys/uat-nscale-key ./server.env cexadministrator@<new_ip>:/home/cexadministrator/
+scp -i /home/cexadministrator/keys/uat-nscale-key ./container-run.sh cexadministrator@<new_ip>:/home/cexadministrator/
 
 cd ..
 rm -rf temp
