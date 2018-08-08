@@ -6,6 +6,11 @@ pg_dump -h localhost -U postgres -d isight --table=<table_name> --data-only --co
 ```bash
 psql -h localhost -U postgres -d isight > /path/file.sql
 ```
+#### Read from File
+```bash
+psql -h localhost -U postgres -d isight -f /path/file.sql
+```
+
 #### Run SQL File
 ```bash
 psql -h localhost -U postgres -d isight < /path/file.sql
