@@ -98,6 +98,9 @@ cp -R ~/deploy/<sample>/workspace/config_<sample>_v5/keys/ ./workspace/config_<p
 ###### Setup Service HOST
 - Secure copy files over
 ```
+mkdir temp
+cd temp
+
 scp -r -i ~/keys/uat-nscale-key cexadministrator@<source_ip>:/home/cexadministrator/cert ./
 scp -i ~/keys/uat-nscale-key cexadministrator@<source_ip>:/home/cexadministrator/server.env ./
 scp -i ~/keys/uat-nscale-key cexadministrator@<source_ip>:/home/cexadministrator/container-run.sh ./
@@ -105,6 +108,9 @@ scp -i ~/keys/uat-nscale-key cexadministrator@<source_ip>:/home/cexadministrator
 scp -r -i ~/keys/uat-nscale-key ./cert cexadministrator@<destination_ip>:/home/cexadministrator/cert
 scp -i ~/keys/uat-nscale-key ./server.env cexadministrator@<destination_ip>:/home/cexadministrator/server.env
 scp -i ~/keys/uat-nscale-key ./container-run.sh cexadministrator@<destination_ip>:/home/cexadministrator/container-run.sh
+
+cd ../
+rm -rf temp
 ```
 
 - SSH into Service host
