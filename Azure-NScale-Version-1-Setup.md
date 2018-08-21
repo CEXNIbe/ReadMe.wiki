@@ -50,7 +50,7 @@ make setup
         "user": "cexadministrator",
         "homePath": "/home/cexadministrator",
         "minDiskSpaceGB": "6.5",
-        "ipDbAddress": "<set_db_host>"
+        "ipDbAddress": "<db_hostname>"
       }
     },
     "uat": {
