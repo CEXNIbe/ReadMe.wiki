@@ -4,7 +4,7 @@ pg_dump -h localhost -U postgres -d isight --table=<table_name> --data-only --co
 ```
 #### Backing up / Copying a database
 ```bash
-psql -h localhost -U postgres -d isight > /path/file.sql
+pg_dump -h localhost -U postgres -d isight > /path/file.sql
 ```
 #### Read from File
 ```bash
