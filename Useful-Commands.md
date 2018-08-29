@@ -151,8 +151,8 @@ git reset --hard HEAD
 tmux new -s <session_name>
 
 # Get a list of running sessions
-tmux list-sessions 
+tmux list-sessions || tmux ls 
 
 # Attach to a session
-tmux attach -t <session_name> 
+tmux attach -t <session_name> || tmux a -t <session_name>
 ```
