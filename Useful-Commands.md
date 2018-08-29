@@ -155,4 +155,7 @@ tmux list-sessions || tmux ls
 
 # Attach to a session
 tmux attach -t <session_name> || tmux a -t <session_name>
+
+# Kill Session
+tmux kill-session -t <session_name>
 ```
