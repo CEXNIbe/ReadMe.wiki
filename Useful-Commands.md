@@ -143,3 +143,16 @@ git push --set-upstream origin <branch_name>
 git clean -df
 git reset --hard HEAD
 ```
+
+### TMUX
+ 
+```bash
+# New Session
+tmux new -s <session_name>
+
+# Get a list of running sessions
+tmux list-sessions 
+
+# Attach to a session
+tmux attach -t <session_name> 
+```
