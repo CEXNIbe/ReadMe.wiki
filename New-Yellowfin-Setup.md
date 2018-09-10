@@ -1,23 +1,21 @@
-## Yellowfin Setup
-
-Click on Administration >> Then Select Admin console
+* Click on Administration
+* Then select Admin console
 
 ### Admin Console
 
 #### Data Sources
-* Add name `Project Name`
-* Connection -> Database PostgreSQL
+* Add >> Database
+* Name: `Project Name`
+* Database Type: `PostgreSQL`
 * Fill in DB info from server.env
-* Test Connection
-* Save
+* Click on drop arrow, then Test Connection
+* View Type: `Multiple Tables`
+* Select `Edit View`
 
-#### Views
-
-##### Step 1
-* Edit Category
-* Drag sys_case to the view & click on properties
-	* under Options name view `Project Name MasterView`
-	* Click on column and select non multipicklist columns, including:
+#### Drag and drop view
+##### Model
+* Drag sys_case to the view & click on gear icon
+	* Under Table Options, Click on column and select non multipicklist columns, also exclude:
 `investigativeTeamMembers, userBlacklist, systemBlacklist`
 * For each multilist, drag in Virtual table
 	* Click on SQL
@@ -30,12 +28,13 @@ Click on Administration >> Then Select Admin console
 * Outer join from sys_case to child tables on id equals case_id
 * Check all tables have the properties checked.
 
-##### Step 2
-* Edit Categories
-	* Add `Case`, `Party`, `Email`, `Note`, `Todo`
-* Drag & drop fields from left into the right tab
-* Calculated fields
-	* Add the following to the database
+##### Prepare
+* Select `+` button from bottom left, Add/Edit Folders
+* Click on `Add Field Folder` from bottom of pop up
+  * Add `Case`, `Party`, `Email`, `Note`, `Todo`
+* Click on `+`, `Add Fields`
+* Calculated Fields
+  * Add the following the database
 ```SQL
 CREATE FUNCTION getusernamefromid(user_id text)
 RETURNS text AS
@@ -51,14 +50,11 @@ COST 100;
 ALTER FUNCTION getusernamefromid(text)
 OWNER TO postgres;
 ```
-* Add Calclated fields
+* Click on `+`, Add Calclated fields
 	* Calculated Fields > Freehand SQL > Dimension
 	* Drag Dimension to Entity Folder
 	* Name field & set status to active
 	* Under Formumla, paste `getusernamefromid(sys_case.owner)` and validate sql
-* Add Categories `Case`, `Email`, `Party`, `Todo`, `Note`
-* Change View Name to `Project Name Master View`
-* Save/Activate
 
 ### Roles
 * Add `Project Name System Administrator`, `Project Name Case Manager`, `Project Name Analyst`, `Project Name Read-Only`
@@ -74,7 +70,7 @@ OWNER TO postgres;
 
 
 
-### Content Categories
+### Content Folders
 * Create `Project Name Reports` as Main Category
 * Create `Project Name Draft Reports` as Sub Category
 	* Check Draft Content Storage for drafts
