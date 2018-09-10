@@ -128,12 +128,16 @@ rm -rf temp
 
 - SSH into Service host
 - Set variables in `server.env`
-- exit
+- `exit`
 - `make build`
 - `make deploy`
 - `make ssh`
 - `./container-run.sh make setup`
 - `./container-run.sh make create-sample-users`
+- Remove Sample users
+```sql
+update sys_user set deleted_date=now(), sys_active=false where nick='analyst' OR nick='system_administrator' OR nick='case_manager' OR nick='read_only';
+```
 
 
 ##### SSH into Service & DB Box
