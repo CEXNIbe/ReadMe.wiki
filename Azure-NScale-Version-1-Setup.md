@@ -134,7 +134,7 @@ rm -rf temp
 - `make ssh`
 - `./container-run.sh make setup`
 - `./container-run.sh make create-sample-users`
-- Remove Sample users
+- PROD: Remove sample users && Reindex
 ```sql
 update sys_user set deleted_date=now(), sys_active=false where nick='analyst' OR nick='system_administrator' OR nick='case_manager' OR nick='read_only';
 ```
