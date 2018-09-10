@@ -39,17 +39,19 @@ make setup
         "minDiskSpaceGB" : "6.5"
       },
       "service": {
-        "identityFile": "/home/cexadministrator/keys/uat-nscale-key",
+        "identityFile": "/home/cexadministrator/keys/uat-nscale-key"
+             || "/home/cexadministrator/keys/prod-nscale-key",
         "user": "cexadministrator",
         "homePath": "/home/cexadministrator",
         "minDiskSpaceGB": "6.5"
       },
       "db": {
-        "esHeapSize": "512m",
-        "identityFile": "/home/cexadministrator/keys/uat-nscale-key",
+        "identityFile": "/home/cexadministrator/keys/uat-nscale-key"
+             || "/home/cexadministrator/keys/prod-nscale-key",
         "user": "cexadministrator",
         "homePath": "/home/cexadministrator",
         "minDiskSpaceGB": "6.5",
+        "esHeapSize": "512m",
         "ipDbAddress": "<db_hostname>"
       }
     },
@@ -62,6 +64,17 @@ make setup
       },
       "db": {
         "ipAddress": "<db_host_ip>"
+      }
+    },
+    "prod": {
+      "service": {
+        "serverName": "<service_host_ip>",
+        "certFile": "star_i-sight_com.pem",
+        "keyFile": "i-sight_com.key",
+        "ipAddress": "<service_host_ip>"
+      },
+      "db": {
+        "ipAddress": "PROD-ISIGHT-DATABASE"
       }
     }
   },
