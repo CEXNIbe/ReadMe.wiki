@@ -39,16 +39,19 @@ make setup
         "minDiskSpaceGB" : "6.5"
       },
       "service": {
-        "identityFile": "/home/cexnscaleadmin/keys/stage/stage_nscale",
-        "user": "cexstageadmin",
-        "homePath": "/home/cexstageadmin",
+        "identityFile": "/home/cexnscaleadmin/keys/stage/stage_nscale" || 
+                "/home/cexnscaleprodadmin/keys/prod/prod_nscale",
+        "user": "cexstageadmin" || "cexusprodadmin",
+        "homePath": "/home/cexstageadmin" || "/home/cexusprodadmin",
         "minDiskSpaceGB": "6.5"
       },
       "db": {
-        "identityFile": "/home/cexnscaleadmin/keys/stage/stage_nscale",
-        "user": "cexstageadmin",
-        "homePath": "/home/cexstageadmin",
-        "minDiskSpaceGB": "6.5"
+       "identityFile": "/home/cexnscaleadmin/keys/stage/stage_nscale" || 
+                "/home/cexnscaleprodadmin/keys/prod/prod_nscale",
+        "user": "cexstageadmin" || "cexusprodadmin",
+        "homePath": "/home/cexstageadmin" || "/home/cexusprodadmin",
+        "minDiskSpaceGB": "6.5",
+        "ipDbAddress": "<database_host_name>"
       }
     },
     "uat": {
@@ -59,8 +62,18 @@ make setup
         "ipAddress": "<service_host_ip>"
       },
       "db": {
-        "ipAddress": "<db_host_ip>",
-        "ipDbAddress": "<set_db_host>"
+        "ipAddress": "<db_host_ip>"
+      }
+    },
+    "prod": {
+      "service": {
+        "serverName": "<service_host_ip>",
+        "certFile": "star_i-sight_com.pem",
+        "keyFile": "i-sight_com.key",
+        "ipAddress": "<service_host_ip>"
+      },
+      "db": {
+        "ipAddress": "<db_host_ip>"
       }
     }
   },
