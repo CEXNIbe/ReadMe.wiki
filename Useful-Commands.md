@@ -109,6 +109,11 @@ nscale start
 nscale login
 ```
 
+### Grep docker logs
+```bash
+docker logs <id> 2>&1 | grep <query>
+```
+
 ### NScale Build
 ```bash
 ps aux | grep make
