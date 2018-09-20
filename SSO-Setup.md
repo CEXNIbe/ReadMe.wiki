@@ -2,6 +2,18 @@
 
 Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pages/108989269/SSO+Documentation)
 
+## server.env variables
+```bash
+SAML_TYPE=saml-adfs-auth
+SAML_WSFED_IDENTITY_PROVIDER_URL=<IDENTITY_PROVIDER_FROM_CLIENT_FILE>
+SAMLID_USER_MAPPING=nick
+SAML_WSFED_REALM=https://<client>.i-sight.com
+SAMLID_CASE_INSENSITIVE=true
+SAML_WSFED_PROTOCOL=samlp
+SAML_IDENTIFIER_MAPPING=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier
+SAML_WSFED_CERT=<CERTIFICATE_FROM_CLIENT_FILE>
+```
+
 ## Create logs in containers before testing out SSO
 * Docker exec into container
 ```bash
