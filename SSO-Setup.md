@@ -2,7 +2,10 @@
 
 Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pages/108989269/SSO+Documentation)
 
-## server.env variables
+#### Code Changes
+[Commit](https://github.com/i-Sight/config_ucla_v5/commit/fdcc6575634c2fc90ce9ff448be25d23c74b7cfd)
+
+#### `server.env` variables
 ```bash
 SAML_TYPE=saml-adfs-auth
 SAML_WSFED_IDENTITY_PROVIDER_URL=<IDENTITY_PROVIDER_FROM_CLIENT_FILE>
