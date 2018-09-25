@@ -7,7 +7,8 @@
 * Create <project> Views
 * Create <project> view folder, as sub folder, check default views folder
 
-### Content Folders
+<Somewhere in between>
+
 * Create `Project Name Reports` as Main Category
 * Create `Project Name Draft Reports` as Sub Category
 	* Check Draft Content Storage for drafts
