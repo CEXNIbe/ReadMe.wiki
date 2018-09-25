@@ -30,9 +30,13 @@
 
 ##### Prepare
 * Select `+` button from bottom left, Add/Edit Folders
+* Click on `+`, `Add Fields`
+  * Empty out `Dimension, Time, metric` folders
 * Click on `Add Field Folder` from bottom of pop up
   * Add `Case`, `Party`, `Email`, `Note`, `Todo`
+  * Remove `Dimension, Time, metric` folders
 * Click on `+`, `Add Fields`
+  * Drag fields into the right folders (LEft to right)
 * Calculated Fields
   * Add the following the database
 ```SQL
