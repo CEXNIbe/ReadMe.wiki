@@ -89,7 +89,8 @@ make setup
 - Delete the `canary` field
 ```javascript
 module.exports = {
-        identityFile: '/home/cexadministrator/keys/uat-nscale-key',
+        identityFile: '/home/cexadministrator/keys/uat-nscale-key' || 
+                     /home/cexadministrator/keys/prod-nscale-key,
         user: 'cexadministrator'
 };
 ```
