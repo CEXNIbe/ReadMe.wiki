@@ -7,6 +7,13 @@
 * Create <project> Views
 * Create <project> view folder, as sub folder, check default views folder
 
+### Content Folders
+* Create `Project Name Reports` as Main Category
+* Create `Project Name Draft Reports` as Sub Category
+	* Check Draft Content Storage for drafts
+* Create `Project Name Active Reports` as Sub Category
+* Set All Reports to Active
+
 #### Data Sources
 * Add >> Database
 * Name: `Project Name`
@@ -75,15 +82,6 @@ OWNER TO postgres;
 ![alt text](/Users/nibe/git/workspace/notes/res/report_builder.png "Report Builder Screenshot")
 	* Report Menu
 ![alt text](/Users/nibe/git/workspace/notes/res/report_menu.png "Report Menu Screenshot")
-
-
-
-### Content Folders
-* Create `Project Name Reports` as Main Category
-* Create `Project Name Draft Reports` as Sub Category
-	* Check Draft Content Storage for drafts
-* Create `Project Name Active Reports` as Sub Category
-* Set All Reports to Active
 
 ### Users
 * Add User
