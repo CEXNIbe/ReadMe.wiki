@@ -74,7 +74,7 @@ make setup
         "ipAddress": "<service_host_ip>"
       },
       "db": {
-        "ipAddress": "PROD-ISIGHT-DATABASE"
+        "ipAddress": "<db_host_ip>"
       }
     }
   },
