@@ -3,6 +3,10 @@
 
 ### Admin Console
 
+#### Content Folder
+* Create <project> Views
+* Create <project> view folder, as sub folder, check default views folder
+
 #### Data Sources
 * Add >> Database
 * Name: `Project Name`
