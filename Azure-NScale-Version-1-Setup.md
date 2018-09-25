@@ -129,7 +129,7 @@ rm -rf temp
 
 - SSH into Service host
 - Set variables in `server.env`
-- `exit`
+- `exit` service host
 - `make build`
 - `make deploy`
 - `make ssh`
