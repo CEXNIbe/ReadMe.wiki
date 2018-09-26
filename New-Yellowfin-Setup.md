@@ -92,19 +92,67 @@ OWNER TO postgres;
 ### After Cases have been created
 
 * Go to Data Sources
+  * Under Access Filter
+    * Click on `Configure Reference Types`
+    * Add new reference Type `CASEID`
+  * Click on Add >> SQL Query
+    * Name: `CASEID`
+    * Data Source: `Project Name`
+    * New User Auto Refresh: `true`
+    * Paste in query
+    * Refresh Type: `overwrite`
+    * Refresh Schedule: 10 Minutes
+* Go to the View
+  * Edit View (Not Clone), Check id column on sys_case
+  * On Prepare, drag id field into the Case Folder
+    * On the id field just added, click the hamburger menu (three dots)
+    * Select Edit format >> Click on Access
+    * On the Access Filter, select `CASEID`
+    * Close the menu
+    * Publish
+ 
+
+
 ```SQL
-select 'USERID', sys_user.yellowfin_username, sys_case.id from sys_case inner join sys_user on (sys_case.owner = sys_user.id or sys_user.employment = 'System Administrator')
-
-select 'USERID', sys_user.yellowfin_username,  'DEPARTMENT', sys_case.id from sys_case inner join sys_user on ((sys_case.owner = sys_user.id or sys_user.employment = 'System Administrator') or sys_case.department = ANY (sys_user.department))
-
-SELECT 'USERID', sys_user.yellowfin_username, 'CASEID', sys_case.id from sys_case inner join sys_user on (
-	sys_user.id = sys_case.owner OR
-	sys_user.id = ANY (sys_case.investigative_team_members) OR
-	sys_case.department = ANY (sys_user.department) OR
-	sys_user.employment = 'System Administrator' OR
-	sys_user.employment = 'Case Manager' OR
-	sys_user.employment = 'Read Only'
+SELECT 'USERID', sys_user.yellowfin_username, 'CASEID', sys_case.id
+FROM sys_case INNER JOIN sys_user ON
+(
+    (    
+        NOT(sys_user.id = ANY(sys_case.user_blacklist)) OR
+        --user_blacklist = '' OR
+        user_blacklist IS NULL
+    )
+    AND
+       (
+        (
+            sys_user.id = ANY(sys_case.investigative_team_members)
+        )
+        OR
+                  (
+            (
+                (
+                    sys_user.employment = 'system_administrator' OR
+                    sys_user.employment = 'read_only' OR
+                    sys_user.employment = 'case_manager' OR
+                    (sys_case.owner = sys_user.id)
+                )
+                
+            )
+            OR
+            (
+                sys_user.employment = 'analyst' AND
+                (
+                    sys_case.case_matter = ANY(sys_user.case_matter)
+                    
+                )
+            )
+            
+        )
+    )
 )
+WHERE sys_user.yellowfin_username IS NOT NULL
 ```
 * Access Filter
 ![alt text](/Users/nibe/git/workspace/notes/res/access_filter.png "Access Filter Screenshot")
+
+
