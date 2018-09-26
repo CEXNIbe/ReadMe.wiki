@@ -4,16 +4,15 @@
 ### Admin Console
 
 #### Content Folder
-* Create <project> Views
-* Create <project> view folder, as sub folder, check default views folder
-
-<Somewhere in between>
-
+* Views Folder
+  * Add `Project Views`, Folder hierarchy: Top Level
+  * Add `Project View Folder`, Folder hierarchy: under `Project Views`
+    * Under Advanced settings, select `Default View Folder`
 * Create `Project Name Reports` as Main Category
 * Create `Project Name Draft Reports` as Sub Category
 	* Check Draft Content Storage for drafts
 * Create `Project Name Active Reports` as Sub Category
-* Set All Reports to Active
+* All reports should be active (Have the check mark)
 
 #### Data Sources
 * Add >> Database
