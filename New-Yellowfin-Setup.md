@@ -89,7 +89,7 @@ OWNER TO postgres;
 * Right click Copy > Copy Outer html
 * Edit `options.yellowfin` push and rebuild project
 
-### After Cases have been created
+### Adding Access Filters
 
 * Go to Data Sources
   * Under Access Filter
