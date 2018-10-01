@@ -1,3 +1,5 @@
+[Whole commit](https://github.com/i-Sight/config_acps_v5/commit/8b46d61104eac9fbac96d17fa4118f60f141c529#diff-2c795c39649c8d5ac3dc4ef1590fde6f)
+
 ### Entity
 * `config/custom-forms/sys_incident.js`
 * `entities/incident/acl.js`
