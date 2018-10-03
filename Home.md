@@ -7,3 +7,4 @@ Welcome to the ReadMe wiki!
 * [Adding File to external forms](https://github.com/i-Sight/config_umd_v5/commit/9ac011535e924497ae283058c866dabc981bbc3a) ([v3.x](https://github.com/i-Sight/config_hillcountryclinic_v5/commit/2187ba6c3ad511471e692fce89fd7c19f2a94656))
 * [User Admin Role](https://github.com/i-Sight/config_uscedu_v5/commit/96391af920e01b4003d0eb86e10b2ebb4aee0f4d)
 * [Changing the default picklist from case_types](https://github.com/i-Sight/config_kcmo_v5/commit/8b353e6ec8c1f6cfe256f7356812d8ea625aeb3c)
+* [Adding a workflow](https://github.com/i-Sight/config_kcmo_v5/commit/8867774990c312489259a6f8fe9c3fd30e6fdf24)
