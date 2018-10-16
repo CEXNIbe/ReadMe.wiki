@@ -10,3 +10,4 @@ Welcome to the ReadMe wiki!
 * [Adding a workflow](https://github.com/i-Sight/config_kcmo_v5/commit/8867774990c312489259a6f8fe9c3fd30e6fdf24)
 * [Raw templates](https://github.com/i-Sight/config_kcmo_v5/commit/05a99f9ba90009f8455dd4b65118e1f07d5ad3d2)
 * [Adding a section to a form](https://github.com/i-Sight/config_kcmo_v5/commit/663fe1d88985ca5236c0269741c911e6ee29801f)
+* [Work around for adding display rules to tabs in v4.0.1](https://github.com/i-Sight/config_orchid_v5/commit/137b36893f4fffdcb92b6b84b827bcb7d410c44d)
