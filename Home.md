@@ -12,3 +12,4 @@ Welcome to the ReadMe wiki!
 * [Adding a section to a form](https://github.com/i-Sight/config_kcmo_v5/commit/663fe1d88985ca5236c0269741c911e6ee29801f)
 * [Work around for adding display rules to tabs in v4.0.1](https://github.com/i-Sight/config_orchid_v5/commit/137b36893f4fffdcb92b6b84b827bcb7d410c44d)
 * [Increase texteditor character limit](https://github.com/i-Sight/config_montana_v5/commit/13b9386d85708a964e47d1fd4b9281bb5a8db2a4)
+* [Join Case field to child doc](https://github.com/i-Sight/config_umd_v5/blob/develop/entities/party/index.js#L493-L502)
