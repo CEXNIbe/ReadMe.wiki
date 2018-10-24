@@ -15,3 +15,8 @@ psql -h localhost -U postgres -d isight -f /path/file.sql
 ```bash
 psql -h localhost -U postgres -d isight < /path/file.sql
 ```
+
+#### Find the connection info from inside the database
+```sql
+SELECT CURRENT_USER usr, :'HOST' host, inet_server_port() port;
+```
