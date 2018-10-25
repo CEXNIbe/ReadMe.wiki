@@ -1,6 +1,15 @@
-#### Copy Insert Statements From Table
+#### Export All Insert Statements from Table
 ```bash
 pg_dump -h localhost -U postgres -d isight --table=<table_name> --data-only --column-inserts  > /path/file.sql
+```
+#### Export Specific Insert Statements from Table
+* Create table with the rows you want to export
+```sql
+CREATE TABLE export_locations AS (SELECT * FROM sys_translation WHERE key='case.locations');
+```
+* From command line `pg_dump` the table
+```bash
+pg_dump --table=export_locations --data-only --column-inserts isight > data.sql
 ```
 #### Backing up / Copying a database
 ```bash
