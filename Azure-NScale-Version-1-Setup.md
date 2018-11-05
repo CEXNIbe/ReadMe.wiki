@@ -96,7 +96,7 @@ module.exports = {
 ```
 
 ###### `Makefile`
-- Set `ENV?=uat`
+- Set `ENV?=uat` || `ENV?=prod`
 
 ##### Validate & Build
 ```bash
