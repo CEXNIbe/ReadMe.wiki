@@ -14,3 +14,4 @@ Welcome to the ReadMe wiki!
 * [Increase texteditor character limit](https://github.com/i-Sight/config_montana_v5/commit/13b9386d85708a964e47d1fd4b9281bb5a8db2a4)
 * [Join Case field to child doc](https://github.com/i-Sight/config_umd_v5/blob/develop/entities/party/index.js#L493-L502)
 * [Removing nav items from the sidebar](https://github.com/i-Sight/config_projectveritas_v5/commit/d1c40e76e9832369731255d3d66e2eedb9ce0440)
+* [Party Search Field](https://github.com/i-Sight/config_montana_v5/commit/99392d4c5501276341dd1f565d3df1ebaa6dcb13)
