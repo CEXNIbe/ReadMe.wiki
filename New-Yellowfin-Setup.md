@@ -74,14 +74,13 @@ OWNER TO postgres;
 ### Roles
 * Add `Project Name System Administrator`, `Project Name Case Manager`, `Project Name Analyst`, `Project Name Read-Only`
 * Follow Images
-	* Dashboard
-![alt text](/Users/nibe/git/workspace/notes/res/dashboard.png "Dashboard Screenshot")
-	* General
-![alt text](/Users/nibe/git/workspace/notes/res/general.png "General Screenshot")
-	* Report Builder
-![alt text](/Users/nibe/git/workspace/notes/res/report_builder.png "Report Builder Screenshot")
-	* Report Menu
-![alt text](/Users/nibe/git/workspace/notes/res/report_menu.png "Report Menu Screenshot")
+
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/General.png|alt=General]]
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Dashboard.png|alt=General]]
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Report-Builder.png|alt=General]]
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Report-Menu.png|alt=General]]
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Administration.png|alt=General]]
+
 
 ### Users
 * Add User
@@ -152,7 +151,5 @@ FROM sys_case INNER JOIN sys_user ON
 )
 WHERE sys_user.yellowfin_username IS NOT NULL
 ```
-* Access Filter
-![alt text](/Users/nibe/git/workspace/notes/res/access_filter.png "Access Filter Screenshot")
 
 
