@@ -4,8 +4,7 @@
 ### Admin Console
 
 #### Content Folders
-* Create Views Folder
-  * Add `Project Views`, Folder hierarchy: Top Level
+* Create `Project Views`, Folder hierarchy: Top Level
   * Add `Project View Folder`, Folder hierarchy: under `Project Views`
     * Under Advanced settings, select `Default View Folder`
 * Create `Project Name Reports` as Main Category
