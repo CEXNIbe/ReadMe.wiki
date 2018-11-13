@@ -4,14 +4,13 @@
 ### Admin Console
 
 #### Content Folders
-* Create `Project Views`, Folder hierarchy: Top Level
-  * Add `Project View Folder`, Folder hierarchy: under `Project Views`
-    * Under Advanced settings, select `Default View Folder`
-* Create `Project Name Reports` as Main Category
-* Create `Project Name Draft Reports` as Sub Category
-	* Check Draft Content Storage for drafts
-* Create `Project Name Active Reports` as Sub Category
-* All reports should be active (Have the check mark)
+* Create `<Project Name> Views`, Folder hierarchy: `Top Level`
+  * Add `<Project Name> View Folder`, Folder hierarchy: `<Project Name> Views`
+    * Under Advanced settings, check `Default View Folder`
+* Create `<Project Name> Reports`, Folder hierarchy: `Top Level`
+* Create `<Project Name> Draft Reports`, Folder hierarchy: `<Project Name> Reports`
+    * Under Advanced settings, check `Draft Content Default Folder`
+* Create `<Project Name> Active Reports`, Folder hierarchy: `<Project Name> Reports`
 
 #### Data Sources
 * Add >> Database
@@ -39,14 +38,13 @@
 * Check all tables have the properties checked.
 
 ##### Prepare
-* Select `+` button from bottom left, Add/Edit Folders
 * Click on `+`, `Add Fields`
-  * Empty out `Dimension, Time, metric` folders
-* Click on `Add Field Folder` from bottom of pop up
+  * Empty out `Dimension`, `Time`, `Metric` folders
+* Click on `+`, Select `Add/Edit Field Folders`
   * Add `Case`, `Party`, `Email`, `Note`, `Todo`
-  * Remove `Dimension, Time, metric` folders
+  * Remove `Dimension`, `Time`, `Metric` folders
 * Click on `+`, `Add Fields`
-  * Drag fields into the right folders (LEft to right)
+  * Drag fields into appropriate folders
 * Calculated Fields
   * Add the following the database
 ```SQL
@@ -66,12 +64,10 @@ OWNER TO postgres;
 ```
 * Click on `+`, Add Calclated fields
 	* Calculated Fields > Freehand SQL > Dimension
-	* Drag Dimension to Entity Folder
-	* Name field & set status to active
 	* Under Formumla, paste `getusernamefromid(sys_case.owner)` and validate sql
 
 ### Roles
-* Add `Project Name System Administrator`, `Project Name Case Manager`, `Project Name Analyst`, `Project Name Read-Only`
+* Add `<Project Name> System Administrator`, `<Project Name> Case Manager`, `<Project Name> Analyst`, `<Project Name> Read-Only`
 * Follow Images
 
 [[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/General.png|alt=General]]
