@@ -18,7 +18,7 @@ ORDER BY
   * `\o template.txt`, this outputs the result to a file
   * Run the query above to output to a file.
 
-#### Outputting the columns one at a time, into different files.
+#### Alternatively, you can output the columns one at a time, into different files.
 You can output the columns one at a time to make it easier to copy & paste into excel
   * `\o field.txt`
 ```sql
