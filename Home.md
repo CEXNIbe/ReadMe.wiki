@@ -27,7 +27,7 @@
 
 #### Tabs
 * [Adding a tab to case print (v3.x)](https://github.com/i-Sight/config_fds_v5/commit/31ef06cbc604cbe8461dfef10eec0c0b2db9b8f8)
-* [Work around for adding display rules to tabs in v4.0.1](https://github.com/i-Sight/config_orchid_v5/commit/137b36893f4fffdcb92b6b84b827bcb7d410c44d)
+* [Work around for adding display rules to tabs in v4.0.x](https://github.com/i-Sight/config_orchid_v5/commit/137b36893f4fffdcb92b6b84b827bcb7d410c44d)
 
 #### Views
 * [Adding a grid filter to a view](https://github.com/i-Sight/config_projectveritas_v5/commit/0db60c49abbb0ab3321605a51b46621a2e9cc2f6)
