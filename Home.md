@@ -3,7 +3,7 @@
 
 #### Custom Form
 * [Adding a custom form with file attachments](https://github.com/i-Sight/config_fairbanks_v5/commit/93a89c3af71e6edbdc03df2c6d3033841511800a)
-* [Adding File Attachment to an existing Custom Form](https://github.com/i-Sight/config_coventry_v5/commit/c6a281e28c2baf0c1d5a2548a5ff0d427d62bee5)
+* [Adding file attachment to an existing custom form](https://github.com/i-Sight/config_coventry_v5/commit/c6a281e28c2baf0c1d5a2548a5ff0d427d62bee5)
 
 #### External Capture
 * [Adding File to external forms](https://github.com/i-Sight/config_umd_v5/commit/9ac011535e924497ae283058c866dabc981bbc3a) ([v3.x](https://github.com/i-Sight/config_hillcountryclinic_v5/commit/2187ba6c3ad511471e692fce89fd7c19f2a94656))
