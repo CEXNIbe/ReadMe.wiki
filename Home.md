@@ -16,7 +16,6 @@
 #### Forms
 * [Raw templates](https://github.com/i-Sight/config_kcmo_v5/commit/05a99f9ba90009f8455dd4b65118e1f07d5ad3d2)
 * [Adding a section to a form](https://github.com/i-Sight/config_kcmo_v5/commit/663fe1d88985ca5236c0269741c911e6ee29801f)
-* [Work around for adding display rules to tabs in v4.0.1](https://github.com/i-Sight/config_orchid_v5/commit/137b36893f4fffdcb92b6b84b827bcb7d410c44d)
 
 #### Settings
 * [Changing the default picklist from case_types](https://github.com/i-Sight/config_kcmo_v5/commit/8b353e6ec8c1f6cfe256f7356812d8ea625aeb3c)
@@ -25,6 +24,10 @@
 
 #### Sidebar
 * [Removing nav items from the sidebar](https://github.com/i-Sight/config_projectveritas_v5/commit/d1c40e76e9832369731255d3d66e2eedb9ce0440)
+
+#### Tabs
+* [Adding a tab to case print (v3.x)](https://github.com/i-Sight/config_fds_v5/commit/31ef06cbc604cbe8461dfef10eec0c0b2db9b8f8)
+* [Work around for adding display rules to tabs in v4.0.1](https://github.com/i-Sight/config_orchid_v5/commit/137b36893f4fffdcb92b6b84b827bcb7d410c44d)
 
 #### Views
 * [Adding a grid filter to a view](https://github.com/i-Sight/config_projectveritas_v5/commit/0db60c49abbb0ab3321605a51b46621a2e9cc2f6)
