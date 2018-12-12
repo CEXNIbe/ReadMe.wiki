@@ -128,7 +128,7 @@ docker run -d -p 5672:5672 -p 15672:15672 rabbitmq:3.6-management-alpine
 ### Cron JOBS
 Prod Cron Job
 ```bash
-0 6 * * 1 /home/cexusprodadmin/container-run.sh node script/import-external-data/index.js && /home/cexusprodadmin/container-run.sh make es-reindex-data >/dev/null
+0 6 * * 1 /home/cexusprodadmin/container-run.sh node script/import-integration-parties/index.js >/dev/null
 ```
 
 UAT Cron Job
