@@ -23,7 +23,8 @@
 * [Creating a user role with access to only settings](https://github.com/i-Sight/config_uscedu_v5/commit/96391af920e01b4003d0eb86e10b2ebb4aee0f4d)
 * [Adding a workflow](https://github.com/i-Sight/config_kcmo_v5/commit/8867774990c312489259a6f8fe9c3fd30e6fdf24)
 
-#### Sidebar
+#### Sidebar/Navbar
+* [Changing Logo](https://github.com/i-Sight/config_umd_v5/commit/f26ac413046ed6861d23e034c52a20337b03d64a)
 * [Removing nav items from the sidebar](https://github.com/i-Sight/config_projectveritas_v5/commit/d1c40e76e9832369731255d3d66e2eedb9ce0440)
 
 #### Tabs
