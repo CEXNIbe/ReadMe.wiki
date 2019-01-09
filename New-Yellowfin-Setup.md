@@ -194,8 +194,8 @@ FROM sys_case INNER JOIN sys_user ON
 		(
 			(sys_case.owner = sys_user.id) OR
 			(sys_user.id = ANY(sys_case.investigative_team_members))
-				OR)
-
+		)
+		OR
 		(
 			sys_user.employment = 'system_administrator' OR
 			sys_user.employment = 'read_only' OR
