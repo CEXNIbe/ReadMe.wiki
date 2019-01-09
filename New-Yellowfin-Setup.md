@@ -176,31 +176,41 @@ FROM sys_case INNER JOIN sys_user ON
     )
 )
 WHERE sys_user.yellowfin_username IS NOT NULL
+```
 
--- YF SOURCE FILTER
-CREATE OR REPLACE VIEW yf_source_filter AS SELECT sys_case.id, sys_user.yellowfin_username FROM sys_case INNER JOIN sys_user ON
+```sql
+-- Creating YF Source Filter View
+CREATE OR REPLACE VIEW yf_source_filter AS
+SELECT sys_case.id, sys_user.yellowfin_username
+FROM sys_case INNER JOIN sys_user ON
 (
-NOT(sys_user.id = ANY(sys_case.user_blacklist)) OR user_blacklist = '{}' or ARRAY_LENGTH(user_blacklist,1) = 0 OR user_blacklist IS NULL AND
-(
-((sys_case.owner = sys_user.id) OR (sys_user.id = ANY(sys_case.investigative_team_members)))
-OR
-(sys_user.employment = 'System Administrator')
-OR
-((sys_user.employment = 'Case Admin/RSM')
-AND ((sys_case.case_type = ANY(sys_user.accessible_case_types)))
-AND ((sys_case.privileged_and_confidential = 'false') OR (sys_case.privileged_and_confidential IS NULL))) OR
-((sys_user.employment = 'Risk Manager')
-AND ((sys_case.case_type = ANY(sys_user.accessible_case_types)))
-AND ((sys_case.group = ANY(sys_user.accessible_groups)))
-AND ((sys_case.privileged_and_confidential = 'false') OR (sys_case.privileged_and_confidential IS NULL)))
-OR
-((sys_user.employment = 'Regional Risk Manager')
-AND ((sys_case.case_type = ANY(sys_user.accessible_case_types)))
-AND ((sys_case.group = ANY(sys_user.accessible_groups)))
-AND ((sys_case.region = ANY(sys_user.accessible_regions)))
-AND ((sys_case.privileged_and_confidential = 'false') OR (sys_case.privileged_and_confidential IS NULL)))
-) )
-WHERE sys_user.yellowfin_username IS NOT NULL
+	(
+		NOT(sys_user.id = ANY(sys_case.user_blacklist)) OR
+		user_blacklist = '{}' or ARRAY_LENGTH(user_blacklist,1) = 0 OR
+		user_blacklist IS NULL
+	)
+	AND
+	(
+		(
+			(sys_case.owner = sys_user.id) OR
+			(sys_user.id = ANY(sys_case.investigative_team_members))
+				OR)
+
+		(
+			sys_user.employment = 'system_administrator' OR
+			sys_user.employment = 'read_only' OR
+			sys_user.employment = 'case_manager'
+		)
+		OR
+		(
+			sys_user.employment = 'analyst' AND
+			(
+				sys_case.department = ANY(sys_user.department)
+			)
+		)
+	)
+)
+WHERE sys_user.yellowfin_username IS NOT NULL;
 ```
 
 
