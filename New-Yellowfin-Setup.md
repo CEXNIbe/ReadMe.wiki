@@ -41,7 +41,7 @@ WHERE data_type IN ('json', 'ARRAY')
 ORDER BY table_name, column_name;
 ```
 ```sql
-	select id, unnest(sys_case.investigative_team_members) as case_investigative_team_members from sys_case
+select id, unnest(sys_case.investigative_team_members) as case_investigative_team_members from sys_case
 ```
 * Outer join from sys_case to virtual table id equal id
 * Add child doc tables (`Note`, `Party`, `Email`, `Todo`)
