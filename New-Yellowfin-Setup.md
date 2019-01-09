@@ -72,6 +72,26 @@ LANGUAGE plpgsql VOLATILE
 COST 100;
 ALTER FUNCTION getusernamefromid(text)
 OWNER TO postgres;
+
+
+--Get ID Fields
+SELECT
+   tc.table_name, 
+   kcu.column_name,
+   CONCAT('getusernamefromid(',tc.table_name,'.',kcu.column_name,')') as yellowfin_calculation
+FROM
+   information_schema.table_constraints AS tc
+   JOIN information_schema.key_column_usage AS kcu
+     ON tc.constraint_name = kcu.constraint_name
+   JOIN information_schema.constraint_column_usage AS ccu
+     ON ccu.constraint_name = tc.constraint_name
+WHERE constraint_type = 'FOREIGN KEY' 
+	AND tc.table_name NOT IN('sys_comment', 'sys_customtemplate', 'sys_document', 'sys_emailrule', 'sys_emailtemplate', 'sys_escalation', 'sys_event', 'sys_externalcase', 'sys_filter', 'sys_grid_column', 'sys_grid_filter', 'sys_holiday_entry', 'sys_link_match', 
+	'sys_link_snapshot', 'sys_listitem', 'sys_log', 'sys_notification', 'sys_passwordhistory', 'sys_response', 'sys_searches', 'sys_session', 'sys_translation', 'sys_trigger', 'sys_user', 'sys_workflow', 'sys_workflow_action',
+	'sys_workflow_state', 'sys_workflow_transition')
+	AND kcu.column_name NOT IN ('case_id','parent_id','deleted_by')
+ORDER BY tc.table_name, kcu.column_name
+
 ```
 * Click on `+`, Add Calclated fields
 	* Calculated Fields > Freehand SQL > Dimension
