@@ -52,7 +52,7 @@ make setup
         "homePath": "/home/cexadministrator",
         "minDiskSpaceGB": "6.5",
         "esHeapSize": "512m",
-        "ipDbAddress": "<db_hostname>"
+        "ipDbAddress": "<database_hostname>"
       }
     },
     "uat": {
@@ -63,7 +63,7 @@ make setup
         "ipAddress": "<service_host_ip>"
       },
       "db": {
-        "ipAddress": "<db_host_ip>"
+        "ipAddress": "<data_host_ip>"
       }
     },
     "prod": {
