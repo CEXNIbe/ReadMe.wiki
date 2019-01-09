@@ -30,9 +30,6 @@
 	* Click on SQL
 	* Table Name: `case_investigative_team_members`
 ```sql
-	select id, unnest(sys_case.investigative_team_members) as case_investigative_team_members from sys_case
-```
-```sql
 -- Get the list of array fields
 SELECT table_name, column_name, data_type
 FROM information_schema.columns 
@@ -41,7 +38,10 @@ WHERE data_type IN ('json', 'ARRAY')
   AND column_name NOT IN('computed_search', 'case_email') 
   AND table_name NOT IN('sys_comment', 'sys_customtemplate', 'sys_document', 'sys_emailrule', 'sys_emailtemplate', 'sys_escalation', 'sys_event', 'sys_externalcase', 'sys_filter', 'sys_grid_column', 'sys_grid_filter', 'sys_holiday_entry', 'sys_link_match', 
 	                'sys_link_snapshot', 'sys_listitem', 'sys_log', 'sys_notification', 'sys_passwordhistory', 'sys_response', 'sys_searches', 'sys_session', 'sys_translation', 'sys_trigger', 'sys_user', 'sys_workflow', 'sys_workflow_action', 'sys_workflow_state', 'sys_workflow_transition')
-ORDER BY table_name, column_name
+ORDER BY table_name, column_name;
+```
+```sql
+	select id, unnest(sys_case.investigative_team_members) as case_investigative_team_members from sys_case
 ```
 * Outer join from sys_case to virtual table id equal id
 * Add child doc tables (`Note`, `Party`, `Email`, `Todo`)
