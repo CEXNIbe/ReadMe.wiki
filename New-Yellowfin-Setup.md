@@ -90,7 +90,7 @@ WHERE constraint_type = 'FOREIGN KEY'
 	'sys_link_snapshot', 'sys_listitem', 'sys_log', 'sys_notification', 'sys_passwordhistory', 'sys_response', 'sys_searches', 'sys_session', 'sys_translation', 'sys_trigger', 'sys_user', 'sys_workflow', 'sys_workflow_action',
 	'sys_workflow_state', 'sys_workflow_transition')
 	AND kcu.column_name NOT IN ('case_id','parent_id','deleted_by')
-ORDER BY tc.table_name, kcu.column_name
+ORDER BY tc.table_name, kcu.column_name;
 
 ```
 * Click on `+`, Add Calclated fields
