@@ -1,3 +1,8 @@
+#### Export create statement
+```bash
+pg_dump --table=sys_case  --schema-only isight
+```
+
 #### Export All Insert Statements from Table
 ```bash
 pg_dump -h localhost -U postgres -d isight --table=<table_name> --data-only --column-inserts  > /path/file.sql
