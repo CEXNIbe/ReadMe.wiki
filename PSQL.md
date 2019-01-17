@@ -3,11 +3,11 @@
 pg_dump --table=sys_case  --schema-only isight
 ```
 
-#### Export column insert statements from a table (Have to create a temp table/view)
+#### Export column insert statements from a table
 ```bash
 pg_dump -h localhost -U postgres -d isight --table=<table_name> --data-only --column-inserts  > /path/file.sql
 ```
-#### Export specific records insert statements from a table
+#### Export specific insert statements for specific records from a table (Have to create a temp table/view)
 * Create table with the rows you want to export
 ```sql
 CREATE TABLE export_locations AS (SELECT * FROM sys_translation WHERE key='case.locations');
@@ -20,7 +20,7 @@ pg_dump --table=export_locations --data-only --column-inserts isight > data.sql
 ```bash
 pg_dump -h localhost -U postgres -d isight > /path/file.sql
 ```
-#### Read from File
+#### Read into database from File
 ```bash
 psql -h localhost -U postgres -d isight -f /path/file.sql
 ```
