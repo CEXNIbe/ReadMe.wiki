@@ -35,3 +35,4 @@
 * [Adding a grid filter to a view](https://github.com/i-Sight/config_projectveritas_v5/commit/0db60c49abbb0ab3321605a51b46621a2e9cc2f6)
 * [Adding the batch delete button to the views grid (deleting child docs)](https://github.com/i-Sight/config_modpizza_v5/commit/1352fdbc358624bf35eb45c94ece98d1d54d693b)
 * [Extending the case close view](https://github.com/i-Sight/config_orchid_v5/commit/b5cbd660d9220602677a5e5f3a5577d379d72801)
+* [Removing the case close view](https://github.com/i-Sight/config_ucop_v5/commit/202c009df60b4d5fe58388bb4a5bc296bccd7152)
