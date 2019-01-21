@@ -12,6 +12,7 @@
 #### Fields
 * [Increase texteditor character limit](https://github.com/i-Sight/config_montana_v5/commit/13b9386d85708a964e47d1fd4b9281bb5a8db2a4)
 * [Party Search Field](https://github.com/i-Sight/config_montana_v5/commit/99392d4c5501276341dd1f565d3df1ebaa6dcb13)
+* [Party Search Multiple](https://github.com/i-Sight/config_ucop_v5/commit/54edcaf897afdfdc245125e26173be5f026e0287), [additional commit to fix partyName bug](https://github.com/i-Sight/config_ucop_v5/commit/c32724b718d03bd467fbd2e2de34f20527048a7a)
 
 #### Forms
 * [Raw templates](https://github.com/i-Sight/config_kcmo_v5/commit/05a99f9ba90009f8455dd4b65118e1f07d5ad3d2)
@@ -35,4 +36,4 @@
 * [Adding a grid filter to a view](https://github.com/i-Sight/config_projectveritas_v5/commit/0db60c49abbb0ab3321605a51b46621a2e9cc2f6)
 * [Adding the batch delete button to the views grid (deleting child docs)](https://github.com/i-Sight/config_modpizza_v5/commit/1352fdbc358624bf35eb45c94ece98d1d54d693b)
 * [Extending the case close view](https://github.com/i-Sight/config_orchid_v5/commit/b5cbd660d9220602677a5e5f3a5577d379d72801)
-* [Removing the case close view](https://github.com/i-Sight/config_ucop_v5/commit/202c009df60b4d5fe58388bb4a5bc296bccd7152)
+* [Removing the case close view (i.e. stopping app from asking for a close reason)](https://github.com/i-Sight/config_ucop_v5/commit/202c009df60b4d5fe58388bb4a5bc296bccd7152)
