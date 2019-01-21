@@ -139,6 +139,7 @@ ORDER BY tc.table_name, kcu.column_name;
 
 
 ```SQL
+--- OLD ACL Source filter
 SELECT 'USERID', sys_user.yellowfin_username, 'CASEID', sys_case.id
 FROM sys_case INNER JOIN sys_user ON
 (
@@ -179,7 +180,11 @@ WHERE sys_user.yellowfin_username IS NOT NULL
 ```
 
 ```sql
--- Creating YF Source Filter View
+--- NEW ACL Source filter method
+SELECT 'USERID', yellowfin_username, 'CASEID', yellowfin_username FROM sys_user
+WHERE yellowfin_username != '' OR yellowfin_username IS NOT NULL
+
+--- Create statement for YF_SOURCE_FILTER view
 CREATE OR REPLACE VIEW yf_source_filter AS
 SELECT sys_case.id, sys_user.yellowfin_username
 FROM sys_case INNER JOIN sys_user ON
