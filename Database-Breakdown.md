@@ -43,6 +43,7 @@ DROP TABLE sys_workflow_transition CASCADE;
 DROP TABLE sys_link CASCADE;
 DROP TABLE sys_link_match CASCADE;
 DROP TABLE sys_link_snapshot CASCADE;
+DROP TABLE sys_person CASCADE;
 ```
 
 ### Audit DB
