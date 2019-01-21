@@ -90,7 +90,7 @@ make setup
 module.exports = {
         identityFile: '/home/cexnscaleadmin/keys/stage/stage_nscale' ||
              '/home/cexnscaleprodadmin/keys/prod/prod_nscale',
-        user: 'cexstageadmin'
+        user: 'cexstageadmin' || 'cexusprodadmin'
 };
 ```
 
