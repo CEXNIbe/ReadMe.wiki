@@ -3,7 +3,7 @@
 Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pages/108989269/SSO+Documentation)
 
 #### Code Changes
-[Commit](https://github.com/i-Sight/config_ucla_v5/commit/fdcc6575634c2fc90ce9ff448be25d23c74b7cfd)
+[Commit](https://github.com/i-Sight/config_umd_v5/commit/55435b5d2d17f712625f2f1fe2f4e4b5676e7992)
 
 #### `server.env` variables
 ```bash
