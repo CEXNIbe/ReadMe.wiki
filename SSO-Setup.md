@@ -7,6 +7,9 @@ Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pa
 
 #### `server.env` variables
 ```bash
+# Add SAML_WSFED_IDENTITY_PROVIDER_URL to the allowed referers
+ALLOWED_REFERERS=,<SAML_WSFED_IDENTITY_PROVIDER_URL >
+
 SAML_TYPE=saml-adfs-auth
 SAML_WSFED_IDENTITY_PROVIDER_URL=<IDENTITY_PROVIDER_FROM_CLIENT_FILE>
 SAMLID_USER_MAPPING=nick
