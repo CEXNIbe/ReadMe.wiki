@@ -23,7 +23,7 @@
 * [Changing the default picklist from case_types](https://github.com/i-Sight/config_kcmo_v5/commit/8b353e6ec8c1f6cfe256f7356812d8ea625aeb3c)
 * [Creating a user role with access to only settings](https://github.com/i-Sight/config_uscedu_v5/commit/96391af920e01b4003d0eb86e10b2ebb4aee0f4d)
 * [Adding a workflow](https://github.com/i-Sight/config_kcmo_v5/commit/8867774990c312489259a6f8fe9c3fd30e6fdf24)
-* [Adding a form to the settings/admin dropdown](https://github.com/i-Sight/config_pwc_v5/commit/1b87be80473197c75debeff826478554695a9c2b)
+* [Adding a form to the /settings/admin dropdown](https://github.com/i-Sight/config_pwc_v5/commit/1b87be80473197c75debeff826478554695a9c2b)
 
 #### Sidebar/Navbar
 * [Changing Logo](https://github.com/i-Sight/config_umd_v5/commit/f26ac413046ed6861d23e034c52a20337b03d64a)
