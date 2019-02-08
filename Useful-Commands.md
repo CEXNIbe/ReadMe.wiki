@@ -15,7 +15,7 @@ pg_dump -h localhost -U postgres isight -t <table_name> --schema-only
 #### AWS Prod
 ```bash
 mkdir temp_dir
-cd temp
+cd temp_dir
 
 scp -r -i ~/keys/prod/prod_nscale cexusprodadmin@<old_service_host>:/home/cexusprodadmin/cert/ ./
 scp -i ~/keys/prod/prod_nscale cexusprodadmin@<old_service_host>:/home/cexusprodadmin/server.env ./
@@ -31,8 +31,8 @@ rm -rf temp_dir
 
 #### AWS UAT
 ```bash
-mkdir temp
-cd temp
+mkdir temp_dir
+cd temp_dir
 
 scp -r -i ~/keys/stage/stage_nscale cexstageadmin@<old_service_host>:/home/cexstageadmin/cert/ ./
 scp -i ~/keys/stage/stage_nscale cexstageadmin@<old_service_host>:/home/cexstageadmin/server.env ./
@@ -43,13 +43,13 @@ scp -i ~/keys/stage/stage_nscale ./server.env cexstageadmin@<new_service_host>:/
 scp -i ~/keys/stage/stage_nscale ./container-run.sh cexstageadmin@<new_service_host>:/home/cexstageadmin/
 
 cd ..
-rm -rf temp
+rm -rf temp_dir
 ```
 
 #### AZURE UAT
 ```bash
-mkdir temp
-cd temp
+mkdir temp_dir
+cd temp_dir
 
 scp -r -i /home/cexadministrator/keys/uat-nscale-key cexadministrator@<old_ip>:/home/cexadministrator/cert/ ./
 scp -i /home/cexadministrator/keys/uat-nscale-key cexadministrator@<old_ip>:/home/cexadministrator/server.env ./
@@ -60,7 +60,7 @@ scp -i /home/cexadministrator/keys/uat-nscale-key ./server.env cexadministrator@
 scp -i /home/cexadministrator/keys/uat-nscale-key ./container-run.sh cexadministrator@<new_ip>:/home/cexadministrator/
 
 cd ..
-rm -rf temp
+rm -rf temp_dir
 ```
 
 ### Common Make Commands
