@@ -14,7 +14,7 @@ pg_dump -h localhost -U postgres isight -t <table_name> --schema-only
 ### SCP
 #### AWS Prod
 ```bash
-mkdir temp
+mkdir temp_dir
 cd temp
 
 scp -r -i ~/keys/prod/prod_nscale cexusprodadmin@<old_service_host>:/home/cexusprodadmin/cert/ ./
@@ -26,7 +26,7 @@ scp -i ~/keys/prod/prod_nscale ./server.env cexusprodadmin@<new_service_host>:/h
 scp -i ~/keys/prod/prod_nscale ./container-run.sh cexusprodadmin@<new_service_host>:/home/cexusprodadmin/
 
 cd ..
-rm -rf temp
+rm -rf temp_dir
 ```
 
 #### AWS UAT
