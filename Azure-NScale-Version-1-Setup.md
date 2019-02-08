@@ -124,7 +124,7 @@ scp -i ~/keys/uat-nscale-key ./server.env cexadministrator@<destination_ip>:/hom
 scp -i ~/keys/uat-nscale-key ./container-run.sh cexadministrator@<destination_ip>:/home/cexadministrator/container-run.sh
 
 cd ../
-rm -rf temp_dir
+rm -rvf temp_dir
 ```
 
 - SSH into Service host
