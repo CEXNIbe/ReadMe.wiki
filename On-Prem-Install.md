@@ -3,6 +3,11 @@
 - On the clients machine, ensure the correct version of docker is installed (should match nscale version).
 - Move images to right server and load
 
+## What you need from the client
+- Certificate for nginx, preferably a `.pem` file
+- Install the right version of docker
+- Certificates for Yellowfin
+
 ## Sending the images to the client
 - Save the images to tar archives, as of **v4** there should be 6 images
   - `server`, `rabbitmq`, `nginx`, `quartz`, `redis`, `elasticsearch`
