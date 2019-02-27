@@ -24,5 +24,8 @@
   - The miscellaneous folder with scripts and env files
   - You might also want to generate and include a dhparam file, incase the clients machine generates an incompatible version.
     - `openssl dhparam -dsaparam -out dhparam.pem 4096`
-- To extracted the tar file from the gz
+
+## During the install
+- Follow the `Deployment Guide` document
+- Unzipping the gzip files
   - `tar -zxvf <archive_name>.tar.gz`
