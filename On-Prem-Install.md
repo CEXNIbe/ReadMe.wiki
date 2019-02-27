@@ -4,7 +4,7 @@
 - Move images to right server and load
 
 ## What you need from the client
-- Certificate for nginx, preferably a `.pem` file
+- Openssl certificate and key for webserver (nginx), preferably a `.pem` file
 - Install the right version of docker
 - Certificates for Yellowfin
 - The client will also need to map the ip address for the nginx box to url, as well as the ip for the yellowfin box
