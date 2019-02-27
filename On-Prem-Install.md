@@ -7,13 +7,18 @@
 - Certificate for nginx, preferably a `.pem` file
 - Install the right version of docker
 - Certificates for Yellowfin
+- The client will also need to map the ip address for the nginx box to url, as well as the ip for the yellowfin box
 
-## Sending the images to the client
-- Save the images to tar archives, as of **v4** there should be 6 images
+## What you need to send the client
+- The docker images, as of platform version 4 there should be 6 images
   - `server`, `rabbitmq`, `nginx`, `quartz`, `redis`, `elasticsearch`
-  - Docker save syntax
+  - First save the images
     - `docker save -o <new_tar_archive>.tar <image_to_save>`
-- Zip the tar file
-  - `tar -cvzf <new_zipped_file>.tar.gz <tar_file_to_zip>.tar`
+  - Then gzip the tar archives
+    - `tar -cvzf <new_zipped_file>.tar.gz <tar_file_to_zip>.tar`
+- You also need to send some miscellaneous files over the client.
+  - The miscellaneous folder with scripts and env files
+  - You might also want to generate and include a dhparam file, incase the clients machine generates an incompatible version.
+    - `openssl dhparam -dsaparam -out dhparam.pem 4096`
 - To extracted the tar file from the gz
   - `tar -zxvf <archive_name>.tar.gz`
