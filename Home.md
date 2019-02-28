@@ -38,3 +38,4 @@
 * [Adding the batch delete button to the views grid (deleting child docs)](https://github.com/i-Sight/config_modpizza_v5/commit/1352fdbc358624bf35eb45c94ece98d1d54d693b)
 * [Extending the case close view](https://github.com/i-Sight/config_orchid_v5/commit/b5cbd660d9220602677a5e5f3a5577d379d72801)
 * [Removing the case close view (i.e. stopping app from asking for a close reason)](https://github.com/i-Sight/config_ucop_v5/commit/202c009df60b4d5fe58388bb4a5bc296bccd7152)
+* [Batch download attachments feature](https://github.com/i-Sight/config_kcmo_v5/commit/63e4c407ef4e28456c51b33a55393c255df828ae)
