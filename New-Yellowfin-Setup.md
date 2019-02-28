@@ -70,11 +70,13 @@ return user_full_name;
 END;$BODY$
 LANGUAGE plpgsql VOLATILE
 COST 100;
+
+-- Assign owner to your user
 ALTER FUNCTION getusernamefromid(text)
 OWNER TO postgres;
 
 
---Get ID Fields
+-- Displays the list of id fields and the calculation value
 SELECT
    tc.table_name, 
    kcu.column_name,
