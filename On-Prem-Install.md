@@ -26,6 +26,15 @@
     - `openssl dhparam -dsaparam -out dhparam.pem 4096`
 
 ## During the install
-- Follow the `Deployment Guide` document
+Follow the `Deployment Guide` document, here are some broad strokes. For each server:
+- Set the variables in the appropriate `.env` file
 - Unzipping the gzip files
   - `tar -zxvf <archive_name>.tar.gz`
+- Load the images from the `.tar` files
+  - `sh load-images.sh`
+- Check the images were correctly loaded
+  - `docker images`
+- Start the containers using the appropriate start-container script.
+  - `sh start-server-container.sh`
+- Check that the containers came up
+  - `docker ps`
