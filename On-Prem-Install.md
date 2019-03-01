@@ -9,9 +9,13 @@
   - The Certificate should:
     - be created from a certificate and an intermediate certificate, pasted back to back
     - certificate comes first and then the intermediate certificate goes below it
+    -
 - Install the right version of docker
 - Certificates for Yellowfin
-- The client will also need to map the ip address for the nginx box to url, as well as the ip for the yellowfin box
+- Url for the application
+  - The client will also need to map the ip address for the nginx box to url, as well as the ip for the yellowfin box
+- Mail host info
+  - This is an intermediary between the app and something that sends/receives mail
 
 ## What you need to send the client
 - The docker images, as of platform version 4 there should be 6 images
