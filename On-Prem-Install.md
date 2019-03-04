@@ -29,7 +29,7 @@
     - `openssl dhparam -dsaparam -out dhparam.pem 4096`
 - If you need to provide ports to the client
   - Provide the ports that show up when you `docker ps`
-  - This [diagram](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/324075579/Architecture) is a useful resource
+  - This [document](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/324075579/Architecture) & the diagrams are a useful resource
 
 ## During the install
 Follow the `Deployment Guide` document, here are some broad strokes. For each server:
