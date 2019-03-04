@@ -9,7 +9,6 @@
   - The Certificate should:
     - be created from a certificate and an intermediate certificate, pasted back to back
     - certificate comes first and then the intermediate certificate goes below it
-    -
 - Install the right version of docker
 - Certificates for Yellowfin
 - Url for the application
@@ -28,6 +27,9 @@
   - The miscellaneous folder with scripts and env files
   - You might also want to generate and include a dhparam file, incase the clients machine generates an incompatible version.
     - `openssl dhparam -dsaparam -out dhparam.pem 4096`
+- If you need to provide ports to the client
+  - Provide the ports that show up when you `docker ps`
+  - This [diagram](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/324075579/Architecture) is a useful resource
 
 ## During the install
 Follow the `Deployment Guide` document, here are some broad strokes. For each server:
