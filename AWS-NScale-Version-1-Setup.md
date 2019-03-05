@@ -1,9 +1,7 @@
 ### Deploying with new nscale
+This document outlines the AWS configuration for the [nscale deployment guide](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup)
 
-#### Guide
-- Follow [this](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup) deployment guideline
-
-#### Step by step walkthrough
+#### Walkthrough
 - Clone nscale repo
 ```bash
 cd ~/deploy
