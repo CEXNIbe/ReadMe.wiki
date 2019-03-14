@@ -34,6 +34,7 @@ ORDER BY
             value;
 ```
   * Exit the database, the two files we just created `field.txt` & `template.txt`, should be in the current directory.
+  * Copy the results from each file into an excel sheet
 
 
 ## Outputting the field names and template values to the same file.
