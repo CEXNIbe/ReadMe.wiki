@@ -1,26 +1,9 @@
-#### Query
-```sql
-SELECT
-            value AS "Field Name",
-            '{' || SUBSTR(group_name, 5) || '.' || key || '}' AS "Template Value"
-FROM
-            sys_translation
-WHERE
-            group_name IN ('sys/case', 'sys/note', 'sys/party', 'sys/todo')
-AND
-            subgroup_name = 'fields'
-ORDER BY
-            group_name,
-            value;
-```
-
-* Output the result to a file, from the psql terminal run:
-  * `\o template.txt`, this outputs the result to a file
-  * Run the query above to output to a file.
-
-#### Alternatively, you can output the columns one at a time, into different files.
-You can output the columns one at a time to make it easier to copy & paste into excel
-  * `\o field.txt`
+## Outputting the field names and template values to different files.
+This method makes it easier to copy and paste the results into excel one column at a time.
+  * Log into the database
+  * From the SQL prompt, redirect the output from the terminal to a `.txt` file
+    * `\o field.txt`
+  * Output the field names (there should be no output on the terminal, since we changed it to a file earlier)
 ```sql
 SELECT
             value AS "Field Name"
@@ -34,8 +17,9 @@ ORDER BY
             group_name,
             value;
 ```
-  * `\o template.txt`, change the output file to output template values
-
+  * Now change the output file, so we don't override the previous result
+    * `\o template.txt`
+ * Output the Template Values for the fields.
 ```sql
 SELECT
             '{' || SUBSTR(group_name, 5) || '.' || key || '}' AS "Template Value"
@@ -49,3 +33,26 @@ ORDER BY
             group_name,
             value;
 ```
+  * Exit the database, the two files we just created `field.txt` & `template.txt`, should be in the current directory.
+
+
+## Outputting the field names and template values to the same file.
+  * Log into the database
+  * From the SQL prompt, redirect the output from the terminal to a `.txt` file
+    * `\o template.txt`
+  * Output the field names
+```sql
+SELECT
+            value AS "Field Name",
+            '{' || SUBSTR(group_name, 5) || '.' || key || '}' AS "Template Value"
+FROM
+            sys_translation
+WHERE
+            group_name IN ('sys/case', 'sys/note', 'sys/party', 'sys/todo')
+AND
+            subgroup_name = 'fields'
+ORDER BY
+            group_name,
+            value;
+```  
+* Exit the database, the `template.txt` should be in the current directory.
