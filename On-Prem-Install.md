@@ -13,8 +13,15 @@
 - Certificates for Yellowfin
 - Url for the application
   - The client will also need to map the ip address for the nginx box to url, as well as the ip for the yellowfin box
-- Mail host info
-  - This is an intermediary between the app and something that sends/receives mail
+- SMTP Configuration info
+```bash
+# The from the users see in their inbox
+MAIL_FROM=info@<hostname>
+# The mail gateway the app connects to, that then sends the email.
+MAIL_HOST=<mail-host-ip>
+# The email domain emails from the system come from. Should match the MAIL_FROM hostname
+MAILSRV_DOMAIN=<mail-host-domain>
+```
 
 ## What you need to send the client
 - The docker images, as of platform version 4 there should be 6 images
