@@ -1,9 +1,10 @@
-To setup oracle environment, follow the oracle setup guide doc in platform. ##Link Document
+To setup an oracle environment locally, follow the [setup guide in platform](https://github.com/i-Sight/isight_main_v5_beta/blob/develop/docs/deployment/oracle_setup.md).
 
 
 #### Login to oracle database
+The default port (1521), is used when not provided
 ```bash
-sqlplus <username>/<password>@//<host>/<service>
+sqlplus <username>/<password>@//<host>:<port>/<service>
 ```
 
 #### Executing an sql file
