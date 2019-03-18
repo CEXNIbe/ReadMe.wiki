@@ -1,16 +1,19 @@
-* Click on Administration
-* Then select Admin console
+Select Administration > Configuration from the hamburger menu
+#### Configuration
+[This should be a link to a picture]()
 
-### Admin Console
+
+### Administration Console
+Select Admin Console from the hamburger menu
 
 #### Content Folders
 * Create `<Project Name> Views`, Folder hierarchy: `Top Level`
-  * Add `<Project Name> View Folder`, Folder hierarchy: `<Project Name> Views`
+  * Add `Views Folder`, Folder hierarchy: `<Project Name> Views`
     * Under Advanced settings, check `Default View Folder`
 * Create `<Project Name> Reports`, Folder hierarchy: `Top Level`
-* Create `<Project Name> Draft Reports`, Folder hierarchy: `<Project Name> Reports`
+* Create `Draft Reports`, Folder hierarchy: `<Project Name> Reports`
     * Under Advanced settings, check `Draft Content Default Folder`
-* Create `<Project Name> Active Reports`, Folder hierarchy: `<Project Name> Reports`
+* Create `Active Reports`, Folder hierarchy: `<Project Name> Reports`
 
 #### Data Sources
 * Add >> Database
@@ -26,11 +29,9 @@
 * Drag sys_case to the view & click on gear icon
 	* Under Table Options, Click on column and select non multipicklist columns, also exclude:
 `investigativeTeamMembers, userBlacklist, systemBlacklist`
-* For each multilist, drag in Virtual table
-	* Click on SQL
-	* Table Name: `case_investigative_team_members`
+* Get the list of arrays/multi-picklist from the database
 ```sql
--- Get the list of array fields
+-- Lists all the multi values, with the table_name
 SELECT table_name, column_name, data_type
 FROM information_schema.columns 
 WHERE data_type IN ('json', 'ARRAY') 
@@ -40,24 +41,28 @@ WHERE data_type IN ('json', 'ARRAY')
 	                'sys_link_snapshot', 'sys_listitem', 'sys_log', 'sys_notification', 'sys_passwordhistory', 'sys_response', 'sys_searches', 'sys_session', 'sys_translation', 'sys_trigger', 'sys_user', 'sys_workflow', 'sys_workflow_action', 'sys_workflow_state', 'sys_workflow_transition')
 ORDER BY table_name, column_name;
 ```
+* For each multilist, drag in Virtual table
+	* Sample SQL
 ```sql
-select id, unnest(sys_case.investigative_team_members) as sys_case_investigative_team_members from sys_case
+-- Use table name: sys_case_investigative_team_members
+select id, unnest(sys_case.investigative_team_members) as investigative_team_members from sys_case
 ```
 * Outer join from sys_case to virtual table id equal id
-* Add child doc tables (`Note`, `Party`, `Email`, `Todo`)
+* Add child doc tables (`Note`, `Party`, `Todo`)
 * Outer join from sys_case to child tables on id equals case_id
 * Check all tables have the properties checked.
+* Conditions
+  * Case: [There should be a picture here]()
+  * Child Docs: [There should also be a picture here]()
+* Go to the next tab, `Prepare`
 
 ##### Prepare
-* Click on `+`, `Add Fields`
-  * Empty out `Dimension`, `Time`, `Metric` folders
 * Click on `+`, Select `Add/Edit Field Folders`
-  * Add `Case`, `Party`, `Email`, `Note`, `Todo`
-  * Remove `Dimension`, `Time`, `Metric` folders
+  * Add `Case`, `Party`, `Note`, `Todo`
 * Click on `+`, `Add Fields`
   * Drag fields into appropriate folders
 * Calculated Fields
-  * Add the following the database
+  * Add the following function the database
 ```SQL
 CREATE FUNCTION getusernamefromid(user_id text)
 RETURNS text AS
@@ -70,12 +75,9 @@ return user_full_name;
 END;$BODY$
 LANGUAGE plpgsql VOLATILE
 COST 100;
-
--- Assign owner to your user
-ALTER FUNCTION getusernamefromid(text)
-OWNER TO postgres;
-
-
+```
+  * Then display the list of the id fields
+```sql
 -- Displays the list of id fields and the calculation value
 SELECT
    tc.table_name, 
@@ -96,12 +98,19 @@ ORDER BY tc.table_name, kcu.column_name;
 
 ```
 * Click on `+`, Add Calclated fields
-	* Calculated Fields > Freehand SQL > Dimension
-	* Under Formumla, paste `getusernamefromid(sys_case.owner)` and validate sql
+  * Fill out the pop window
+    * Calculated Field Name: name of the field, e.g. `owner`
+    * Field Folder: the entity to go in, e.g. `case`
+    * Formula Type: `Freehand SQL`
+    * In the texteditor, paste the SQL statement, e.g. `getusernamefromid(sys_case.owner)` 
+    * Validate sql, then save
+* Go to the `Publish` tab
+  * Use `<Project Name> MasterView`
+  * Hit `Save & Publish`
 
 ### Roles
-* Add `<Project Name> System Administrator`, `<Project Name> Case Manager`, `<Project Name> Analyst`, `<Project Name> Read-Only`
-* Follow Images
+* Click on Add, use the following images to create one user, then copy that user into the other roles
+  * `<Project Name> System Administrator`, `<Project Name> Case Manager`, `<Project Name> Analyst`, `<Project Name> Read-Only`
 
 [[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/General.png|alt=General]]
 [[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Dashboard.png|alt=General]]
@@ -135,6 +144,7 @@ ORDER BY tc.table_name, kcu.column_name;
     * On the id field just added, click the hamburger menu (three dots)
     * Select Edit format >> Click on Access
     * On the Access Filter, select `CASEID`
+    * Select the Lock icon up top, Access Filter >> Check `CASEID` as a default filter
     * Close the menu
     * Publish
  
