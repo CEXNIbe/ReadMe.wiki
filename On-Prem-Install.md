@@ -11,6 +11,9 @@
     - certificate comes first and then the intermediate certificate goes below it
 - Install the right version of docker
 - Certificates for Yellowfin
+  - This certificate will need to be generated from a csr that we provide to the client
+  - This csr is generated on the YF server during the yf configuration process
+  - It can be done early if client needs advance warning/time to generate a certificate
 - Url for the application
   - The client will also need to map the ip address for the nginx box to url, as well as the ip for the yellowfin box
 - SMTP Configuration info
