@@ -1,10 +1,10 @@
-Select Administration > Configuration from the hamburger menu
-#### Configuration
-[This should be a link to a picture]()
-
+#### Admin Configuration 
+- Select _Administration > Configuration_ from the hamburger menu
+- Edit the highlighted values to match image
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Configuration.png|alt=Configuration]]
 
 ### Administration Console
-Select Admin Console from the hamburger menu
+Select _Admin Console_ from the hamburger menu
 
 #### Content Folders
 * Create `<Project Name> Views`, Folder hierarchy: `Top Level`
@@ -52,8 +52,10 @@ select id, unnest(sys_case.investigative_team_members) as investigative_team_mem
 * Outer join from sys_case to child tables on id equals case_id
 * Check all tables have the properties checked.
 * Conditions
-  * Case: [There should be a picture here]()
-  * Child Docs: [There should also be a picture here]()
+  * Case:
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Case-Conditions.png|alt=Case-Condition]]
+  * Child Docs:
+[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Child-Conditions.png|alt=Case-Condition]]
 * Go to the next tab, `Prepare`
 
 ##### Prepare
