@@ -79,7 +79,7 @@ make setup
     }
   },
   "template": {
-    "name": "amazon"
+    "name": "azure"
   }
 }
 ```
