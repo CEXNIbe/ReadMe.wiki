@@ -142,7 +142,7 @@ ORDER BY tc.table_name, kcu.column_name;
     * Refresh Schedule: 10 Minutes
 * Go to the View
   * Edit View (Not Clone), Check id column on sys_case
-  * On Prepare, drag id field into the Case Folder
+  * On the _Prepare_ tab, drag id field into the Case Folder
     * On the id field just added, click the hamburger menu (three dots)
     * Select Edit format >> Click on Access
     * On the Access Filter, select `CASEID`
@@ -232,4 +232,12 @@ FROM sys_case INNER JOIN sys_user ON
 WHERE sys_user.yellowfin_username IS NOT NULL;
 ```
 
-
+### Importing translations
+- Download the translation file from `Administration` >> `Content Translation`
+  - Select Begin
+  - Select English
+  - Select Export All
+  - Click on `Export`
+- Create the file below in your config
+- Run the script and specify the path to the file
+  - `node path/to/js/file.js path/to/translation/file.csv`
