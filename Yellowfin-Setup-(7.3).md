@@ -242,7 +242,7 @@ WHERE sys_user.yellowfin_username IS NOT NULL;
 - Run the script and specify the path to the file
   - `node path/to/js/file.js path/to/translation/file.csv`
 
-```
+```js
 var _ = require('lodash');
 var fs = require('fs');
 var reader = require('buffered-reader');
