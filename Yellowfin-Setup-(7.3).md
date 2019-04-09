@@ -241,3 +241,62 @@ WHERE sys_user.yellowfin_username IS NOT NULL;
 - Create the file below in your config
 - Run the script and specify the path to the file
   - `node path/to/js/file.js path/to/translation/file.csv`
+
+```
+var _ = require('lodash');
+var fs = require('fs');
+var reader = require('buffered-reader');
+var knex = require('isight/services/db.js');
+
+var outputData = [];
+var missingData = [];
+
+if (process.argv.length < 3) {
+	console.log('ex. node script/translate-yf.js <input_file> <language>');
+	process.exit(0);
+}
+
+var input = process.argv[2];
+var locale = process.argv[3] || 'en_US';
+
+knex('sys_translation')
+	.select('value', 'key')
+	.where('locale', locale)
+	.then(function(translations) {
+		new reader.DataReader(input, { encoding: 'utf8' }).
+			on('error', function(error) {
+				console.log(error);
+		}).
+		on('line', function(row) {
+			var rowData = row.split(',');
+			var field = rowData.length >= 4 ? rowData[3] : null;
+			var isValid = rowData && rowData[1] === 'VIEWFIELDNAME' &&
+				field && field.indexOf(' ') === -1 && !/[A-Z]/.test(field[0]);
+			if (isValid) {
+				var translation = _.result(_.findWhere(translations, { 'key': _.camelCase(field).toLowerCase() }), 'value');
+			if (translation) {
+				if (rowData.length >= 5) {
+					rowData[4] = translation;
+				} else {
+					rowData.push(translation);
+				}
+			} else {
+				missingData.push(field);
+			}
+		}
+		outputData.push(rowData);
+	}).
+	on('end', function() {
+		var stream = fs.createWriteStream(input);
+		stream.once('open', function() {
+			_.each(outputData, function(line) {
+				stream.write(line.join() + '\n');
+			});
+			stream.end();
+		});
+		console.log(' >>', input, 'updated.');
+		console.log('No translations were found for the following fields:\n', missingData.join(', '));
+	}).
+	read();
+});
+```
