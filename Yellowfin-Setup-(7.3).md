@@ -2,7 +2,7 @@
 - Select _Administration > Configuration_ from the hamburger menu
 - Edit the highlighted values to match image
 [[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Configuration.png|alt=Configuration]]
-
+- Under _Language Settings_, check _Multi-language deployment_ and add English
 ### Administration Console
 Select _Admin Console_ from the hamburger menu
 
