@@ -1,5 +1,5 @@
 ### Guide
-Step by step guide to deploying to azure. [Confluence article](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup) for reference
+This document walks through the Azure configuration for the [nscale deployment guide](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup)
 
 ### Walkthrough
 - Clone nscale repo
