@@ -18,7 +18,7 @@ make setup
 - Set the values below
 - Delete the `canary` field
 
-```json
+```js
 {
   "system": {
       "name": "<project_name>",
