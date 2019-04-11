@@ -1,9 +1,7 @@
-### Azure Deploying NScale version 1
+### Guide
+Step by step guide to deploying to azure. [Confluence article](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup) for reference
 
-#### Guide
-- Follow [this](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup) deployment guideline
-
-#### Step by step walkthrough
+### Walkthrough
 - Clone nscale repo
 ```bash
 cd ~/deploy
@@ -135,12 +133,19 @@ rm -rvf temp_dir
 - `make ssh`
 - `./container-run.sh make setup`
 - `./container-run.sh make create-sample-users`
-- PROD: Remove sample users && Reindex
+
+### Production
+If you're deploying to production
+- Remove sample users.
 ```sql
 update sys_user set deleted_date=now(), sys_active=false where nick='analyst' OR nick='system_administrator' OR nick='case_manager' OR nick='read_only';
 ```
+- Reindex data
+```bash
+./container-run.sh make es-reindex-data
+```
 
 
-##### SSH into Service & DB Box
-- Service Host `make ssh`
-- DB Host `make ssh MACHINE=db`
+### Going into the Service & Data boxes
+- Service Host: `make ssh`
+- DB Host: `make ssh MACHINE=db`
