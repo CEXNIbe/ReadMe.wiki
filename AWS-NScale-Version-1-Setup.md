@@ -1,7 +1,7 @@
-### Deploying with new nscale
-This document outlines the AWS configuration for the [nscale deployment guide](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup)
+### Guide
+This document walks through the AWS configuration for the [nscale deployment guide](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/23429130/V5+Deployment+Setup)
 
-#### Walkthrough
+### Walkthrough
 - Clone nscale repo
 ```bash
 cd ~/deploy
@@ -118,6 +118,17 @@ cp -R ~/deploy/<sample>/workspace/config_<sample>_v5/keys/ ./workspace/config_<p
 - `./container-run.sh make create-sample-users`
 
 
-##### SSH into Service & DB Box
-- Service Host `make ssh`
-- DB Host `make ssh MACHINE=db`
+### Production
+If you're deploying to production
+- Remove sample users.
+```sql
+update sys_user set deleted_date=now(), sys_active=false where nick='analyst' OR nick='system_administrator' OR nick='case_manager' OR nick='read_only';
+```
+- Reindex data
+```bash
+./container-run.sh make es-reindex-data
+```
+
+### Going into the Service & Data boxes
+- Service Host: `make ssh`
+- DB Host: `make ssh MACHINE=db`
