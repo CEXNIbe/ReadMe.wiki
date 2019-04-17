@@ -37,6 +37,7 @@
 * [Work around for adding display rules to tabs in v4.0.x](https://github.com/i-Sight/config_orchid_v5/commit/137b36893f4fffdcb92b6b84b827bcb7d410c44d)
 
 #### Views
+* [Adding a field to the cards on Dashboard/Home Screeen](https://github.com/i-Sight/config_ucop_v5/commit/49c7dcea3e7daa03d3574ef2c25f8e7fd5beba60)
 * [Adding a grid filter to a view](https://github.com/i-Sight/config_projectveritas_v5/commit/0db60c49abbb0ab3321605a51b46621a2e9cc2f6)
 * [Adding the batch delete button to a views grid (deleting child docs)](https://github.com/i-Sight/config_modpizza_v5/commit/1352fdbc358624bf35eb45c94ece98d1d54d693b)
 * [Adding delete button to all child doc views and grids](https://github.com/i-Sight/config_ucop_v5/pull/5)
