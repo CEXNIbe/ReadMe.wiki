@@ -1,14 +1,14 @@
 To setup an oracle environment locally, follow the [setup guide in platform](https://github.com/i-Sight/isight_main_v5_beta/blob/develop/docs/deployment/oracle_setup.md).
 
 
-#### Login to oracle database
+#### Logging in to an oracle database
 The default port (1521), is used when not provided
 ```bash
 sqlplus <username>/<password>@//<host>:<port>/<service>
 ```
 
 #### Executing an sql file
-From the `SQL*Plus` command prompt, `@` the file. For example to run the file `create-users.sql`
+From the `SQL*Plus` prompt, `@` the file. For example to run the file `create-users.sql`
 ```
 SQL> @/path/to/file/create-users.sql
 ```
