@@ -30,7 +30,7 @@
 #### Sidebar/Navbar
 * [Changing Logo](https://github.com/i-Sight/config_umd_v5/commit/f26ac413046ed6861d23e034c52a20337b03d64a)
 * [Removing nav items from the sidebar](https://github.com/i-Sight/config_projectveritas_v5/commit/d1c40e76e9832369731255d3d66e2eedb9ce0440)
-* [Removing items from the Left Blue Plus Sign](https://github.com/i-Sight/config_projectveritas_v5/commit/a305499b4deaa95a46cb3f83d7353767b863a90a#diff-6729dc22be9f85cc083d1954f6f4dfd6)
+* [Removing items from the Left Blue Plus Sign](https://github.com/i-Sight/config_ucop_v5/pull/8/commits/81484daf510adc78c3234bbb51da154babaa360f)
 
 #### Tabs
 * [Adding a tab to case print (v3.x)](https://github.com/i-Sight/config_fds_v5/commit/31ef06cbc604cbe8461dfef10eec0c0b2db9b8f8)
