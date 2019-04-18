@@ -15,6 +15,7 @@
 * [Party Search Multiple](https://github.com/i-Sight/config_ucop_v5/commit/54edcaf897afdfdc245125e26173be5f026e0287)
   * [Fix for changed party names](https://github.com/i-Sight/config_ucop_v5/commit/c32724b718d03bd467fbd2e2de34f20527048a7a)
   * [Fix for deleted parties](https://github.com/i-Sight/config_ucop_v5/commit/45812bee1b4e95c2433cb04a27aecc1151e5a707)
+* [Translations for new entities](https://github.com/i-Sight/config_kernhigh_v5/blob/develop/data/translations/en_US.js#L56-L74)
 
 #### Forms
 * [Raw templates](https://github.com/i-Sight/config_kcmo_v5/commit/05a99f9ba90009f8455dd4b65118e1f07d5ad3d2)
