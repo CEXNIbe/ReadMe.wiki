@@ -1,6 +1,10 @@
 #### Case Number format
 * [Changing the case number format](https://github.com/i-Sight/config_orchid_v5/commit/901b9436ee79c0ca9f2b3ebc51d404fff5f83ae6)
 
+#### Forms
+* [Raw templates](https://github.com/i-Sight/config_kcmo_v5/commit/05a99f9ba90009f8455dd4b65118e1f07d5ad3d2)
+* [Adding a section to a form](https://github.com/i-Sight/config_kcmo_v5/commit/663fe1d88985ca5236c0269741c911e6ee29801f)
+
 #### Custom Form
 * [Adding a custom form](https://github.com/i-Sight/config_coventry_v5/commit/596e0bc85346a36efef3d66066d5150c9831bfb1)
 * [Adding a custom form with file attachments](https://github.com/i-Sight/config_spirit_v5/commit/d94c5af545f5add3bb88c3420414ac52261183c9)
@@ -16,10 +20,6 @@
   * [Fix for changed party names](https://github.com/i-Sight/config_ucop_v5/commit/c32724b718d03bd467fbd2e2de34f20527048a7a)
   * [Fix for deleted parties](https://github.com/i-Sight/config_ucop_v5/commit/45812bee1b4e95c2433cb04a27aecc1151e5a707)
 * [Translations for new entities](https://github.com/i-Sight/config_kernhigh_v5/blob/develop/data/translations/en_US.js#L56-L74)
-
-#### Forms
-* [Raw templates](https://github.com/i-Sight/config_kcmo_v5/commit/05a99f9ba90009f8455dd4b65118e1f07d5ad3d2)
-* [Adding a section to a form](https://github.com/i-Sight/config_kcmo_v5/commit/663fe1d88985ca5236c0269741c911e6ee29801f)
 
 #### Settings
 * [Adding a field to Escalations/Notifications](https://github.com/i-Sight/config_umd_v5/commit/d1b060e47a386aeb620ed921732aa28c40b3cd4c)
