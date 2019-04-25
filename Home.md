@@ -14,6 +14,7 @@
 * [Adding a new child doc](https://github.com/i-Sight/config_ahs_v5/pull/1/commits/22e33a6876ab9a744e6a6a547fba41e604764beb)
 
 #### External Capture
+* [Adding External Capture](https://github.com/i-Sight/config_ahs_v5/commit/48f59ca5f233da0818e588c985c9e6f3f82a4a6d)
 * [Adding File to external forms](https://github.com/i-Sight/config_umd_v5/commit/9ac011535e924497ae283058c866dabc981bbc3a) ([v3.x](https://github.com/i-Sight/config_hillcountryclinic_v5/commit/2187ba6c3ad511471e692fce89fd7c19f2a94656))
 
 #### Fields
