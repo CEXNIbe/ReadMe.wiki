@@ -29,7 +29,11 @@ make setup
       "server": {
           "tag": "<set_tag>",
           "path": "git@github.com:i-Sight/config_<project_name>_v5.git"
-      }
+      },
+      "quartz": {
+          "tag": "v1.1.2-vars-fix",
+          "path": "git@github.com:i-Sight/quartz-http.git"
+      },
   },
   "machines": {
     "defaults": {
