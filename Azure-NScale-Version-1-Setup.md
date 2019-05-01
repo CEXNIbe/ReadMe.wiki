@@ -8,16 +8,16 @@ cd ~/deploy
 git clone git@github.com:i-Sight/nscale-config.git <project name>
 ```
 
-##### Setup project configurations
+#### Setup project configurations
 ```bash
 cd <project name>
 # this will bring up the files you need to edit in vim
 make setup
 ```
-###### `sys-config.json`
-- Set the values below
-- Delete the `canary` field
+The fields listed in the following `json` files are the ones that should be changed
 
+###### `sys-config.json`
+- Delete the `canary` field
 ```javascript
 {
   "system": {
@@ -31,8 +31,7 @@ make setup
           "path": "git@github.com:i-Sight/config_<project_name>_v5.git"
       },
       "quartz": {
-          "tag": "v1.1.2-vars-fix",
-          "path": "git@github.com:i-Sight/quartz-http.git"
+          "tag": "v1.1.2-vars-fix"
       },
   },
   "machines": {
