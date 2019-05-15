@@ -4,7 +4,7 @@ To setup an oracle environment locally, follow the [setup guide in platform](htt
 #### Logging in to an oracle database
 The default port (1521), is used when not provided
 ```bash
-sqlplus <username>/<password>@//<host>:<port>/<service>
+sqlplus ${DB_USER}/${DB_PASS}@//${DB_HOST}:${DB_PORT}/${DB_NAME}
 ```
 
 #### Executing an sql file
