@@ -141,6 +141,15 @@ UAT Cron Job
 # Set remote url
 git remote set-url origin <https_github_link>
 
+# Add new remote
+git remote add <remote_name> <ssh_github_link>
+
+# Fetch from remote
+git fetch <remote_name> <branch_name>
+
+# Cherry pick
+git cherry-pick --signoff <commit_to_cherry_pick>
+
 #Push new branch to remote
 git push --set-upstream origin <branch_name>
 
