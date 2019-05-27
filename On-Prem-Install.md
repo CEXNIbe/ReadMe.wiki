@@ -30,7 +30,7 @@ MAILSRV_DOMAIN=<mail-host-domain>
 - The docker images, as of platform version 4 there should be 6 images
   - `server`, `rabbitmq`, `nginx`, `quartz`, `redis`, `elasticsearch`
   - First save the images
-    - `docker save -o <new_tar_archive>.tar <image_to_save>`
+    - `docker save -o <new_tar_archive>.tar <image_repository_name>`
   - Then gzip the tar archives
     - `tar -cvzf <new_zipped_file>.tar.gz <tar_file_to_zip>.tar`
 - You also need to send some miscellaneous files over the client.
