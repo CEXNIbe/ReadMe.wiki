@@ -21,6 +21,7 @@ Select _Admin Console_ from the hamburger menu
 * Database Type: `PostgreSQL`
 * Fill in DB info from server.env
 * Click on drop arrow, then Test Connection
+* If successful, select Create Views
 * View Type: `Multiple Tables`
 * Select `Edit View`
 
