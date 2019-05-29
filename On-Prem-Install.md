@@ -50,6 +50,8 @@ Follow the `Deployment Guide` document, here are some broad strokes. For each se
   - `sh load-images.sh`
 - Check the images were correctly loaded
   - `docker images`
+  - If you lost the repository name, you can tag it image
+  - `docker tag <Image-ID> <desired Name:Tag>`
 - Start the containers using the appropriate start-container script.
   - `sh start-server-container.sh`
 - Check that the containers came up
