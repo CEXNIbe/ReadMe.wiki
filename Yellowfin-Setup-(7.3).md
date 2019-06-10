@@ -128,9 +128,9 @@ ORDER BY tc.table_name, kcu.column_name;
 * Right click Copy > Copy Outer html
 * Edit `options.yellowfin` push and rebuild project
 
-### Adding Access Filters
-
-* Go to Data Sources
+### Access Filters
+* In the database, create YF_SOURCE_FILTER using the create statement below 
+* Go to Data Sources, select your data source
   * Under Access Filter
     * Click on `Configure Reference Types`
     * Add new reference Type `CASEID`
@@ -141,15 +141,18 @@ ORDER BY tc.table_name, kcu.column_name;
     * Paste in query
     * Refresh Type: `overwrite`
     * Refresh Schedule: 10 Minutes
-* Go to the View
-  * Edit View (Not Clone), Check id column on sys_case
-  * On the _Prepare_ tab, drag id field into the Case Folder
-    * On the id field just added, click the hamburger menu (three dots)
+* Go to the View & Edit
+  * The _YF_SOURCE_FILTER_ table should now be visible on the left side
+  * Drag over into the Entity Relationship Diagram
+  * Create an inner join from `yf_source_filter` to `sys_case`, where id equals id
+  * Check the yellowfin_username column on `yf_source_filter`
+  * On the _Prepare_ tab, drag `yellowfin_username`field into the Case folder, from `yf_source_filter`
+    * Hover over the `yellowfin_username` field just added, and click the hamburger menu (three dots)
     * Select Edit format >> Click on Access
-    * On the Access Filter, select `CASEID`
+    * On the Access Filter, select `CASEID` & Close the popup window
     * Select the Lock icon up top, Access Filter >> Check `CASEID` as a default filter
-    * Close the menu
-    * Publish
+    * Close the popup
+    * Publish > Save and Publish
  
 
 
@@ -195,11 +198,11 @@ WHERE sys_user.yellowfin_username IS NOT NULL
 ```
 
 ```sql
---- NEW ACL Source filter method
+--- YF Source Filter Query (Goes in YF)
 SELECT 'USERID', yellowfin_username, 'CASEID', yellowfin_username FROM sys_user
 WHERE yellowfin_username != '' OR yellowfin_username IS NOT NULL
 
---- Create statement for YF_SOURCE_FILTER view
+--- Create statement for YF_SOURCE_FILTER view (Goes in the database)
 CREATE OR REPLACE VIEW yf_source_filter AS
 SELECT sys_case.id, sys_user.yellowfin_username
 FROM sys_case INNER JOIN sys_user ON
