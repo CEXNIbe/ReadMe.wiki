@@ -40,7 +40,7 @@ MAILSRV_DOMAIN=<mail-host-domain>
 - If you need to provide ports to the client
   - Provide the ports that show up when you `docker ps`
   - This [document](https://i-sight.atlassian.net/wiki/spaces/DKBV5/pages/324075579/Architecture) & the diagrams are a useful resource
-
+  - Also don't forget yellowfin ports; browser to Yellowfin vm and app server vm to yellowfin vm
 ## During the install
 Follow the `Deployment Guide` document, here are some broad strokes. For each server:
 - Set the variables in the appropriate `.env` file
