@@ -56,3 +56,4 @@ Follow the `Deployment Guide` document, here are some broad strokes. For each se
   - `sh start-server-container.sh`
 - Check that the containers came up
   - `docker ps`
+- To ensure Yellowfin restarts when the server reboots, follow numbers 9-12 of this [guide](https://community.yellowfinbi.com/knowledge-base/article/properly-installing-yellowfin-on-linux).
