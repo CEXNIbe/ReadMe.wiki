@@ -34,10 +34,9 @@ Select _Admin Console_ from the hamburger menu
 
 #### Drag and drop view
 ##### Model
-* Drag sys_case to the view & click on gear icon
-	* Under Table Options, Click on column and select non multipicklist columns, also exclude:
-`investigativeTeamMembers, userBlacklist, systemBlacklist`
-* Get the list of arrays/multi-picklist from the database
+* Drag sys_case to the view & click on the gear icon
+* Under Table Options, click on column and select the columns to report on
+* Get the list of arrays & multi-lists from the database. These are the columns to create virtual tables for
 ```sql
 -- Lists all the multi values, with the table_name
 SELECT table_name, column_name, data_type
@@ -50,7 +49,7 @@ WHERE data_type IN ('json', 'ARRAY')
 ORDER BY table_name, column_name;
 ```
 * For each multilist, drag in Virtual table
-	* Sample SQL
+  * Sample SQL, replace the column with right name
 ```sql
 -- Use table name: sys_case_investigative_team_members
 select id, unnest(sys_case.investigative_team_members) as investigative_team_members from sys_case
