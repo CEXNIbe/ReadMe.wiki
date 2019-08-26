@@ -144,8 +144,8 @@ git remote set-url origin <https_github_link>
 # Add new remote
 git remote add <remote_name> <ssh_github_link>
 
-# Fetch from remote
-git fetch <remote_name> <branch_name>
+# Pull from remote
+git pull <remote_name> <branch_name>
 
 # Cherry pick
 git cherry-pick --signoff <commit_to_cherry_pick>
