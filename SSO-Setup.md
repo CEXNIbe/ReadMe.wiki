@@ -8,7 +8,7 @@ Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pa
 #### `server.env` variables
 ```bash
 # Add the domain of SAML_WSFED_IDENTITY_PROVIDER_URL to the allowed referrers (e.g. https://shbqa.ais.edu/some.path)
-ALLOWED_REFERERS=app.i-sight.com,shbqa.ais.edu
+ALLOWED_REFERERS=https://app.i-sight.com,https://shbqa.ais.edu
 
 SAML_TYPE=saml-adfs-auth
 # SingleSignOnService HTTP-Redirect Location
