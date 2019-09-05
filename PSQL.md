@@ -37,5 +37,5 @@ SELECT CURRENT_USER usr, :'HOST' host, inet_server_port() port;
 
 #### (LOCAL ONLY) update new user "analyst" password to known "isight" password
 ```sql
-update sys_user set password=(select password from sys_user where nick='isight'), salt=(select salt from sys_user where nick='isight') where nick='analyst';
+update sys_user set password=(select password from sys_user where nick='isight'), salt=(select salt from sys_user where nick='isight') password_expiry='' where nick='analyst';
 ```
