@@ -1,6 +1,6 @@
 ## SSO Setup
 
-Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pages/108989269/SSO+Documentation)
+Created from this [confluence sso Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pages/108989269/SSO+Documentation)
 
 #### Code Changes
 [Commit](https://github.com/i-Sight/config_umd_v5/commit/55435b5d2d17f712625f2f1fe2f4e4b5676e7992)
@@ -8,7 +8,7 @@ Follow this [SSO Documentation](https://i-sight.atlassian.net/wiki/spaces/DTG/pa
 #### `server.env` variables
 ```bash
 # Add the domain of SAML_WSFED_IDENTITY_PROVIDER_URL to the allowed referrers (e.g. https://shbqa.ais.edu/some.path)
-ALLOWED_REFERERS=https://app.i-sight.com,https://shbqa.ais.edu
+ALLOWED_REFERERS=https://<client>.i-sight.com,https://shbqa.ais.edu
 
 SAML_TYPE=saml-adfs-auth
 # SingleSignOnService HTTP-Redirect Location
