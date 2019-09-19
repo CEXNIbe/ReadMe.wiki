@@ -21,6 +21,11 @@ SAML_WSFED_PROTOCOL=samlp
 SAML_IDENTIFIER_MAPPING=http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier
 # X509Certificate
 SAML_WSFED_CERT=<CERTIFICATE_FROM_CLIENT_FILE>
+
+## if you're encrypting, specify env vars below
+SAML_WSFED_SIGNING_KEY_KEY_FILE=/etc/cert/i-sightuat_com.key
+SAML_WSFED_SIGNING_KEY_CERT_FILE=/etc/cert/star_i-sightuat_com.pem
+SAML_WSFED_DECRYPTION_KEY_FILE=/etc/cert/i-sightuat_com.key
 ```
 
 ## Create logs in containers before testing out SSO
