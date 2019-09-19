@@ -39,3 +39,7 @@ SELECT CURRENT_USER usr, :'HOST' host, inet_server_port() port;
 ```sql
 update sys_user set password=(select password from sys_user where nick='isight'), salt=(select salt from sys_user where nick='isight'), password_expiry=null where nick='analyst';
 ```
+#### (LOCAL ONLY) set isight user to sso user
+```sql
+update sys_user set sso_user=true, saml_id='isight' where nick='isight';
+```
