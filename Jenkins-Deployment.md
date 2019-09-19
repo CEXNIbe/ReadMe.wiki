@@ -8,7 +8,7 @@ Download the word document from the IT Service Request.
 
 **GIT_TAG**: Desired tag
 
-**BYPASS_TAG**: Checkbox should not be checked, if you are specifying a tag below
+**BYPASS_TAG**: unchecked if you are specifying a branch below
 
 **GIT_BRANCH**: The branch to build off, used if BYPASS_TAG is checked
 
