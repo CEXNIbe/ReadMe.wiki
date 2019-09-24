@@ -135,7 +135,41 @@ ORDER BY tc.table_name, kcu.column_name;
 * Edit `options.yellowfin` push and rebuild project
 
 ### Access Filters
-* In the database, create YF_SOURCE_FILTER using the create statement below 
+* In the database, create YF_SOURCE_FILTER using the create statement below
+```sql
+--- Create statement for YF_SOURCE_FILTER view (Goes in the database)
+CREATE OR REPLACE VIEW yf_source_filter AS
+SELECT sys_case.id, sys_user.yellowfin_username
+FROM sys_case INNER JOIN sys_user ON
+(
+	(
+		NOT(sys_user.id = ANY(sys_case.user_blacklist)) OR
+		user_blacklist = '{}' or ARRAY_LENGTH(user_blacklist,1) = 0 OR
+		user_blacklist IS NULL
+	)
+	AND
+	(
+		(
+			(sys_case.owner = sys_user.id) OR
+			(sys_user.id = ANY(sys_case.investigative_team_members))
+		)
+		OR
+		(
+			sys_user.employment = 'system_administrator' OR
+			sys_user.employment = 'read_only' OR
+			sys_user.employment = 'case_manager'
+		)
+		OR
+		(
+			sys_user.employment = 'analyst' AND
+			(
+				sys_case.department = ANY(sys_user.department)
+			)
+		)
+	)
+)
+WHERE sys_user.yellowfin_username IS NOT NULL;
+```
 * Go to Data Sources, select your data source
   * Under Access Filter
     * Click on `Configure Reference Types`
@@ -144,9 +178,14 @@ ORDER BY tc.table_name, kcu.column_name;
     * Name: `CASEID`
     * Data Source: `Project Name`
     * New User Auto Refresh: `true`
-    * Paste in query
+    * Paste in query below
     * Refresh Type: `overwrite`
     * Refresh Schedule: 10 Minutes
+```sql
+--- YF Source Filter Query (Goes in YF)
+SELECT 'USERID', yellowfin_username, 'CASEID', yellowfin_username FROM sys_user
+WHERE yellowfin_username != '' OR yellowfin_username IS NOT NULL
+```
 * Go to the View & Edit
   * The _YF_SOURCE_FILTER_ table should now be visible on the left side
   * Drag over into the Entity Relationship Diagram
@@ -163,7 +202,7 @@ ORDER BY tc.table_name, kcu.column_name;
 
 
 ```SQL
---- OLD ACL Source filter
+--- OLD ACL Source Filter (Skip if followed steps above)
 SELECT 'USERID', sys_user.yellowfin_username, 'CASEID', sys_case.id
 FROM sys_case INNER JOIN sys_user ON
 (
@@ -201,45 +240,6 @@ FROM sys_case INNER JOIN sys_user ON
     )
 )
 WHERE sys_user.yellowfin_username IS NOT NULL
-```
-
-```sql
---- YF Source Filter Query (Goes in YF)
-SELECT 'USERID', yellowfin_username, 'CASEID', yellowfin_username FROM sys_user
-WHERE yellowfin_username != '' OR yellowfin_username IS NOT NULL
-
---- Create statement for YF_SOURCE_FILTER view (Goes in the database)
-CREATE OR REPLACE VIEW yf_source_filter AS
-SELECT sys_case.id, sys_user.yellowfin_username
-FROM sys_case INNER JOIN sys_user ON
-(
-	(
-		NOT(sys_user.id = ANY(sys_case.user_blacklist)) OR
-		user_blacklist = '{}' or ARRAY_LENGTH(user_blacklist,1) = 0 OR
-		user_blacklist IS NULL
-	)
-	AND
-	(
-		(
-			(sys_case.owner = sys_user.id) OR
-			(sys_user.id = ANY(sys_case.investigative_team_members))
-		)
-		OR
-		(
-			sys_user.employment = 'system_administrator' OR
-			sys_user.employment = 'read_only' OR
-			sys_user.employment = 'case_manager'
-		)
-		OR
-		(
-			sys_user.employment = 'analyst' AND
-			(
-				sys_case.department = ANY(sys_user.department)
-			)
-		)
-	)
-)
-WHERE sys_user.yellowfin_username IS NOT NULL;
 ```
 
 ### Importing translations
