@@ -132,8 +132,8 @@ ORDER BY tc.table_name, kcu.column_name;
 * Right click Copy > Copy Outer html
 * Edit `options.yellowfin` push and rebuild project
 
-### Access Filters
-* In the database, create YF_SOURCE_FILTER using the create statement below
+### Data Sources (Access Filters)
+* Edit the create statement below to match your acl, and paste it in your database.
 ```sql
 --- Create statement for YF_SOURCE_FILTER view (Goes in the database)
 CREATE OR REPLACE VIEW yf_source_filter AS
@@ -168,7 +168,7 @@ FROM sys_case INNER JOIN sys_user ON
 )
 WHERE sys_user.yellowfin_username IS NOT NULL;
 ```
-* Go to Data Sources, select your data source
+* Under Data Sources, select your data source
   * Under Access Filter
     * Click on `Configure Reference Types`
     * Add new reference Type `CASEID`
