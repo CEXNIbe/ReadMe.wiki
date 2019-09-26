@@ -175,7 +175,7 @@ WHERE sys_user.yellowfin_username IS NOT NULL;
   * Click on Add >> SQL Query
     * Name: `CASEID`
     * Data Source: `Project Name`
-    * New User Auto Refresh: `true`
+    * New User Auto Refresh: `false`
     * Paste in query below
     * Refresh Type: `overwrite`
     * Refresh Schedule: 10 Minutes
