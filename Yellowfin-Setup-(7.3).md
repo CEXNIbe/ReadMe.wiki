@@ -18,6 +18,7 @@ Select _Admin Console_ from the hamburger menu
   * Under Advanced settings, check `Draft Content Default Folder`
 * Create `Views`
   * Folder hierarchy: `<Project Name> Reporting`
+  * Under Advanced settings, check `Default View Folder`
 
 #### Data Sources
 * Add >> Database
