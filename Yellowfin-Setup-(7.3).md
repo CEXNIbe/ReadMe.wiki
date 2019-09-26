@@ -9,18 +9,15 @@
 Select _Admin Console_ from the hamburger menu
 
 #### Content Folders
-* Create `<Project Name> Views`
+* Create `<Project Name> Reporting`
   * Folder hierarchy: `Top Level`
-* Add `Views Folder`, 
-  * Folder hierarchy: `<Project Name> Views`
-  * Under Advanced settings, check `Default View Folder`
-* Create `<Project Name> Reports`
-  * Folder hierarchy: `Top Level`
-* Create `Draft Reports`
-  * Folder hierarchy: `<Project Name> Reports`
-  * Under Advanced settings, check `Draft Content Default Folder`
 * Create `Active Reports`
-  * Folder hierarchy: `<Project Name> Reports`
+  * Folder hierarchy: `<Project Name> Reporting`
+* Create `Draft Reports`
+  * Folder hierarchy: `<Project Name> Reporting`
+  * Under Advanced settings, check `Draft Content Default Folder`
+* Create `Views`
+  * Folder hierarchy: `<Project Name> Reporting`
 
 #### Data Sources
 * Add >> Database
