@@ -1,6 +1,8 @@
 Download the word document from the IT Service Request.
 
-Click on client from the `All` list
+On Orchestration
+Click on client from the `All`
+Build with parameters from left nav
 
 ## Build Parameters
 
