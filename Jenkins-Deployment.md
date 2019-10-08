@@ -1,10 +1,11 @@
 Download the word document from the IT Service Request.
 
-On Orchestration
+
+## Orchestration
 Click on client from the `All`
 Build with parameters from left nav
 
-## Build Parameters
+### Build Parameters
 
 **SAFETY_CHECK**: The Database INTERNAL IP address.
 
