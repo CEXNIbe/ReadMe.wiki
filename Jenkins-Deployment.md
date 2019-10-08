@@ -1,5 +1,7 @@
 Download the word document from the IT Service Request.
 
+Click on client from the `All` list
+
 ## Build Parameters
 
 **SAFETY_CHECK**: The Database INTERNAL IP address.
