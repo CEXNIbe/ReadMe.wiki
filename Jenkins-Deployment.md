@@ -2,8 +2,6 @@ Download the word document from the IT Service Request.
 
 
 ## Orchestration
-Click on client from the `All`
-Build with parameters from left nav
 
 ### Build Parameters
 
@@ -17,7 +15,7 @@ Build with parameters from left nav
 
 **GIT_BRANCH**: The branch to build off, used if BYPASS_TAG is checked
 
-**TASK**: Other
+**TASK**: `Other`
 
 **PRERUN_SCRIPTS**: Leave Blank
 
@@ -27,5 +25,13 @@ export NODE_ENV=development
 make breakdown
 make setup
 make create-sample-users
+
+# Round 2 & Beyound
+export NODE_ENV=development
+make users-export
+make breakdown
+make setup
+make create-sample-users
+make users-import
 ```
 Build Project
