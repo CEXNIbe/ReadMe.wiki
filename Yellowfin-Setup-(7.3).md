@@ -50,7 +50,7 @@ ORDER BY table_name, column_name;
   * Sample SQL, replace the column with right name
 ```sql
 -- Use table name: sys_case_investigative_team_members
-select id, unnest(sys_case.investigative_team_members) as investigative_team_members from sys_case
+select id, getusernamefromid(unnest(sys_case.investigative_team_members)) as investigative_team_members from sys_case
 ```
 * Outer join from sys_case to virtual table id equal id
 * Add child doc tables (`Note`, `Party`, `Todo`)
