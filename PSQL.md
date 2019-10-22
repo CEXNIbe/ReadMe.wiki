@@ -1,3 +1,19 @@
+### Preserve UAT users
+
+###### Backup users
+```bash
+PGPASSWORD=$DB_PASS pg_dump -h $DB_HOST -U $DB_USER --disable-triggers --data-only --table sys_user $DB_NAME > user_backup.sql
+```
+###### Delete all users
+After breakdown & setup, delete all users. This includes system users, they will be restored along with the other users
+```bash
+PGPASSWORD=$DB_PASS psql  -h $DB_HOST -U $DB_USER $DB_NAME -c "ALTER TABLE public.sys_user DISABLE TRIGGER ALL; DELETE FROM sys_user; ALTER TABLE public.sys_user ENABLE TRIGGER ALL;"
+```
+###### Restore users
+```bash
+PGPASSWORD=$DB_PASS psql -h $DB_HOST -U $DB_USER -d $DB_NAME -f $BACKUP_PATH;
+```
+
 #### Export create statement
 ```bash
 pg_dump -h localhost -U postgres isight -t <table_name> --schema-only
