@@ -5,6 +5,7 @@ This method makes it easier to copy and paste the results into excel one column 
     * `\o field.txt`
   * Output the field names (there should be no output on the terminal, since we changed it to a file earlier)
 ```sql
+# include custom forms in the where condition list
 SELECT
             value AS "Field Name"
 FROM
@@ -21,6 +22,7 @@ ORDER BY
     * `\o template.txt`
  * Output the Template Values for the fields.
 ```sql
+# include custom forms in the where condition list
 SELECT
             '{' || SUBSTR(group_name, 5) || '.' || key || '}' AS "Template Value"
 FROM
@@ -43,6 +45,7 @@ ORDER BY
     * `\o template.txt`
   * Output the field names
 ```sql
+# include custom forms in the where condition list
 SELECT
             value AS "Field Name",
             '{' || SUBSTR(group_name, 5) || '.' || key || '}' AS "Template Value"
