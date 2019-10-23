@@ -1,16 +1,5 @@
 ## Useful Commands.
 
-### Database
-
-Log into local db
-```bash
-psql -h localhost -U postgres isight
-```
-Dump table creation statement
-```bash
-pg_dump -h localhost -U postgres isight -t <table_name> --schema-only
-```
-
 ### SCP
 #### AWS Prod
 ```bash
