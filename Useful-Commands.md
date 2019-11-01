@@ -79,15 +79,6 @@ make sync-data-dictionary
 ./container-run.sh make es-reindex-data
 ```
 
-#### Run make command from platform
-```bash
-make -C node_modules/isight <command>
-```
-### Change column type
-```SQL
-alter table sys_case alter column department type character varying[] using department::character varying[];
-```
-
 ### Clearing Docker Images & Restarting NScale
 ```bash
 docker images | grep 'ago' | awk '{print $3}' | uniq | xargs docker rmi -f
