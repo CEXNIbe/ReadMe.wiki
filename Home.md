@@ -25,6 +25,7 @@
   * [Fix for changed party names](https://github.com/i-Sight/config_ucop_v5/commit/c32724b718d03bd467fbd2e2de34f20527048a7a)
   * [Fix for deleted parties](https://github.com/i-Sight/config_ucop_v5/commit/45812bee1b4e95c2433cb04a27aecc1151e5a707)
 * [Translations for new entities](https://github.com/i-Sight/config_kernhigh_v5/blob/develop/data/translations/en_US.js#L56-L74)
+* [Remove deleted grid columns](https://github.com/i-Sight/config_wirecard_v5/blob/develop/script/database/migrations/003.knex.remove-deleted-grid-columns.js)
 
 #### Settings
 * [Adding a field to Escalations/Notifications](https://github.com/i-Sight/config_umd_v5/commit/d1b060e47a386aeb620ed921732aa28c40b3cd4c)
