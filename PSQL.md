@@ -1,4 +1,4 @@
-### Preserve UAT users (NOT WORKING, don't have permission to disable triggers)
+### Preserve UAT users (NOT WORKING, don't have permission to disable triggers on uat)
 
 ###### Backup users
 ```bash
