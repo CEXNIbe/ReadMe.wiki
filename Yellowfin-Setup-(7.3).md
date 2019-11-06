@@ -31,6 +31,21 @@ Select _Admin Console_ from the hamburger menu
 * Select `Edit View`
 
 #### Drag and drop view
+##### Get username function
+  * Add the following function the database
+```SQL
+CREATE FUNCTION getusernamefromid(user_id text)
+RETURNS text AS
+$BODY$Declare
+              user_full_name text;
+
+BEGIN
+select sys_user.name into user_full_name  from sys_user where sys_user.id=user_id;
+return user_full_name;
+END;$BODY$
+LANGUAGE plpgsql VOLATILE
+COST 100;
+```
 ##### Model
 * Drag sys_case to the view & click on the gear icon
 * Under Table Options, click on column and select the columns to report on
@@ -69,21 +84,7 @@ select id, getusernamefromid(unnest(sys_case.investigative_team_members)) as inv
 * Click on `+`, `Add Fields`
   * Drag fields into appropriate folders
 * Calculated Fields
-  * Add the following function the database
-```SQL
-CREATE FUNCTION getusernamefromid(user_id text)
-RETURNS text AS
-$BODY$Declare
-              user_full_name text;
-
-BEGIN
-select sys_user.name into user_full_name  from sys_user where sys_user.id=user_id;
-return user_full_name;
-END;$BODY$
-LANGUAGE plpgsql VOLATILE
-COST 100;
-```
-  * Then display the list of the id fields
+  * Display the list of the id fields
 ```sql
 -- Displays the list of id fields and the calculation value
 SELECT
