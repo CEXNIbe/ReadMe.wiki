@@ -148,6 +148,11 @@ FROM sys_case INNER JOIN sys_user ON
 	)
 	AND
 	(
+		sys_case.confidential != true OR
+		sys_user.view_confidential = true
+	)
+	AND
+	(
 		(
 			(sys_case.owner = sys_user.id) OR
 			(sys_user.id = ANY(sys_case.investigative_team_members))
