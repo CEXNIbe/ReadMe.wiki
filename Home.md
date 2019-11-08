@@ -16,6 +16,7 @@
 #### External Capture
 * [Adding External Capture](https://github.com/i-Sight/config_ahs_v5/commit/48f59ca5f233da0818e588c985c9e6f3f82a4a6d)
 * [Adding File to external forms](https://github.com/i-Sight/config_umd_v5/commit/9ac011535e924497ae283058c866dabc981bbc3a) ([v3.x](https://github.com/i-Sight/config_hillcountryclinic_v5/commit/2187ba6c3ad511471e692fce89fd7c19f2a94656))
+* [Inline file upload to external capture](https://github.com/i-Sight/config_slps_v5/commit/07b27336d8d72c0399b7b0662a82f211dce8b365)
 * [Single Inline Party](https://github.com/i-Sight/config_kernhigh_v5/commit/89c1f78fa0015d48a6d28b366a445728c765827a#diff-1a249fb4e3be3cb9f330130a97538e49)
 
 #### Fields
