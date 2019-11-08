@@ -180,7 +180,7 @@ WHERE
 (
     sys_user.yellowfin_username != ''
         OR
-    sys_user.yellowfin_username IS NOT NULL;
+    sys_user.yellowfin_username IS NOT NULL
 );
 ```
 * Under Data Sources, select your data source
