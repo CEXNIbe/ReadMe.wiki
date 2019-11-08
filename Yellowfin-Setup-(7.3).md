@@ -141,38 +141,47 @@ CREATE OR REPLACE VIEW yf_source_filter AS
 SELECT sys_case.id, sys_user.yellowfin_username
 FROM sys_case INNER JOIN sys_user ON
 (
-	(
-		NOT(sys_user.id = ANY(sys_case.user_blacklist)) OR
-		user_blacklist = '{}' or ARRAY_LENGTH(user_blacklist,1) = 0 OR
-		user_blacklist IS NULL
-	)
-	AND
-	(
-		sys_case.confidential != true OR
-		sys_user.view_confidential = true
-	)
-	AND
-	(
-		(
-			(sys_case.owner = sys_user.id) OR
-			(sys_user.id = ANY(sys_case.investigative_team_members))
-		)
-		OR
-		(
-			sys_user.employment = 'system_administrator' OR
-			sys_user.employment = 'read_only' OR
-			sys_user.employment = 'case_manager'
-		)
-		OR
-		(
-			sys_user.employment = 'analyst' AND
-			(
-				sys_case.department = ANY(sys_user.department)
-			)
-		)
-	)
+    (
+        (
+            NOT(sys_user.id = ANY (sys_case.user_blacklist)) OR sys_case.user_blacklist IS NULL
+        )
+        AND
+        (
+            NOT(sys_user.id = ANY (sys_case.system_blacklist)) OR sys_case.system_blacklist IS NULL
+        )
+    )
+    AND
+    (
+        sys_case.confidential != true OR
+        sys_user.view_confidential = true
+    )
+    AND
+    (
+        (
+            (sys_case.owner = sys_user.id) OR
+            (sys_user.id = ANY(sys_case.investigative_team_members))
+        )
+        OR
+        (
+            sys_user.employment = 'system_administrator' OR
+            sys_user.employment = 'read_only' OR
+            sys_user.employment = 'case_manager'
+        )
+        OR
+        (
+            sys_user.employment = 'analyst' AND
+            (
+                sys_case.department = ANY(sys_user.department)
+            )
+        )
+    )
 )
-WHERE sys_user.yellowfin_username IS NOT NULL;
+WHERE
+(
+    sys_user.yellowfin_username != ''
+        OR
+    sys_user.yellowfin_username IS NOT NULL;
+);
 ```
 * Under Data Sources, select your data source
   * Under Access Filter
