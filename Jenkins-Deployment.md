@@ -11,9 +11,9 @@ Download the word document from the IT Service Request.
 
 **GIT_TAG**: Desired tag
 
-**BYPASS_TAG**: unchecked if you are specifying a branch below
+**BYPASS_TAG**: uncheck to create a new tag from a branch
 
-**GIT_BRANCH**: The branch to build off, used if BYPASS_TAG is checked
+**GIT_BRANCH**: The branch to build off
 
 **TASK**: `Other`
 
