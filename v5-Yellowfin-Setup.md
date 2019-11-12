@@ -336,6 +336,7 @@ knex('sys_translation')
 		});
 		console.log(' >>', input, 'updated.');
 		console.log('No translations were found for the following fields:\n', missingData.join(', '));
+		process.exit(0);
 	}).
 	read();
 });
