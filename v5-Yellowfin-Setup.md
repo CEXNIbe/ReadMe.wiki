@@ -64,7 +64,7 @@ ORDER BY table_name, column_name;
 * For each multilist, drag in Virtual table
   * Sample SQL, replace the column with right name
 ```sql
-select id, getusernamefromid(unnest(vw_sys_case.investigative_team_members)) as investigative_team_members from vw_sys_case
+select id, context_yellowfin_username, getusernamefromid(unnest(vw_sys_case.investigative_team_members)) as investigative_team_members from vw_sys_case
 ```
 * Outer join from sys_case to virtual table id equal id
 * Add child doc tables (`Note`, `Party`, `Todo`)
