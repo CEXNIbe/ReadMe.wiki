@@ -66,6 +66,9 @@ ORDER BY table_name, column_name;
 ```sql
 -- Use table name: sys_case_investigative_team_members
 select id, getusernamefromid(unnest(sys_case.investigative_team_members)) as investigative_team_members from sys_case
+
+-- v5
+select id, getusernamefromid(unnest(vw_sys_case.investigative_team_members)) as investigative_team_members from vw_sys_case
 ```
 * Outer join from sys_case to virtual table id equal id
 * Add child doc tables (`Note`, `Party`, `Todo`)
