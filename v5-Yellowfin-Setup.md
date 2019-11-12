@@ -87,21 +87,22 @@ select id, getusernamefromid(unnest(vw_sys_case.investigative_team_members)) as 
 ```sql
 -- Displays the list of id fields and the calculation value
 SELECT
-   tc.table_name, 
-   kcu.column_name,
-   CONCAT('getusernamefromid(',tc.table_name,'.',kcu.column_name,')') as yellowfin_calculation
-FROM
-   information_schema.table_constraints AS tc
-   JOIN information_schema.key_column_usage AS kcu
-     ON tc.constraint_name = kcu.constraint_name
-   JOIN information_schema.constraint_column_usage AS ccu
-     ON ccu.constraint_name = tc.constraint_name
-WHERE constraint_type = 'FOREIGN KEY' 
-	AND tc.table_name NOT IN('sys_comment', 'sys_customtemplate', 'sys_document', 'sys_emailrule', 'sys_emailtemplate', 'sys_escalation', 'sys_event', 'sys_externalcase', 'sys_filter', 'sys_grid_column', 'sys_grid_filter', 'sys_holiday_entry', 'sys_link_match', 
-	'sys_link_snapshot', 'sys_listitem', 'sys_log', 'sys_notification', 'sys_passwordhistory', 'sys_response', 'sys_searches', 'sys_session', 'sys_translation', 'sys_trigger', 'sys_user', 'sys_workflow', 'sys_workflow_action',
-	'sys_workflow_state', 'sys_workflow_transition')
-	AND kcu.column_name NOT IN ('case_id','parent_id','deleted_by')
-ORDER BY tc.table_name, kcu.column_name;
+CONCAT('vw_',table_name) as table_name,
+column_name,
+CONCAT('getusernamefromid(','vw_',table_name,'.',column_name,') as ',column_name) as yellowfin_field
+FROM information_schema.columns
+WHERE
+data_type IN ('character varying')
+AND character_maximum_length = '36' AND LEFT(table_name,3)='sys'
+AND table_name NOT IN
+('sys_assignment_rule', 'sys_comment', 'sys_dialing_instruction', 'sys_document', 'sys_emailrule', 'sys_employee', 'sys_escalation', 'sys_event', 'sys_grid_column', 'sys_grid_filter',
+'sys_holiday_entry', 'sys_link_match', 'sys_link_snapshot', 'sys_link', 'sys_list', 'sys_listitem', 'sys_log', 'sys_message', 'sys_notification', 'sys_passwordhistory',
+'sys_permission', 'sys_person', 'sys_response', 'sys_role_filter', 'sys_role_permission', 'sys_searches', 'sys_session', 'sys_template', 'sys_todo_automation',
+'sys_translation', 'sys_trigger', 'sys_user_role', 'sys_user_specific_permission', 'sys_workflow', 'sys_workflow_action', 'sys_workflow_state', 'sys_workflow_transition')
+AND column_name NOT IN
+('case_id', 'case_1_id', 'case_2_id', 'created_by_session', 'deleted_by', 'email_thread_id', 'id', 'latest_snapshot_id',
+'parent', 'parent_id') ORDER BY
+table_name, column_name;
 
 ```
 * Click on `+`, Add Calclated fields
