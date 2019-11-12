@@ -39,10 +39,7 @@ Build Project
 
 Production
 ```
-ES_USER=elastic
-ES_PASS=changeme
-MAIL_DISABLE_DNS_VALID=true
-YF_ENABLED=true
+YF_ENABLED=
 YF_URL=
 YF_URL_SVC=
 YF_USER=
