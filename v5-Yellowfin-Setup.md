@@ -114,6 +114,14 @@ id,
 context_yellowfin_username, getusernamefromid(vw_sys_case.assigned_by) as assigned_by, getusernamefromid(vw_sys_case.created_by) as created_by, getusernamefromid(vw_sys_case.last_updated_by) as last_updated_by, getusernamefromid(vw_sys_case.owner) as owner
 FROM vw_sys_case
 ```
+```sql
+-- Sample ID Field for child docs
+SELECT
+id,
+context_yellowfin_username, 
+getusernamefromid(vw_sys_associatedloan.created_by) as created_by, getusernamefromid(vw_sys_associatedloan.last_updated_by) as last_updated_by
+FROM vw_sys_associatedloan
+```
 * Click on `+`, Add Calclated fields
   * Fill out the pop window
     * Calculated Field Name: name of the field, e.g. `owner`
