@@ -105,6 +105,15 @@ AND column_name NOT IN
 table_name, column_name;
 
 ```
+
+```sql
+-- ID Fields
+-- TABLE NAME: VW_SYS_CASE_IDS
+SELECT
+id,
+context_yellowfin_username, getusernamefromid(vw_sys_case.assigned_by) as assigned_by, getusernamefromid(vw_sys_case.created_by) as created_by, getusernamefromid(vw_sys_case.last_updated_by) as last_updated_by, getusernamefromid(vw_sys_case.owner) as owner
+FROM vw_sys_case
+```
 * Click on `+`, Add Calclated fields
   * Fill out the pop window
     * Calculated Field Name: name of the field, e.g. `owner`
