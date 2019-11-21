@@ -54,3 +54,4 @@
 * [Removing the case close view (i.e. stopping app from asking for a close reason)](https://github.com/i-Sight/config_ucop_v5/commit/202c009df60b4d5fe58388bb4a5bc296bccd7152)
 * [Return error to the front end](https://github.com/i-Sight/config_techdata_v5/blob/develop/lib/services/business-logic/case/workflow/closed-case-has-required-parties.js#L45-L50)
 * [Batch download attachments feature](https://github.com/i-Sight/config_kcmo_v5/commit/63e4c407ef4e28456c51b33a55393c255df828ae)
+* [Accessiblity](https://github.com/i-Sight/config_umich_v5/pull/34)
