@@ -156,6 +156,7 @@ FROM sys_case INNER JOIN sys_user ON
     AND
     (
         sys_case.confidential != true OR
+        sys_case.confidential is null OR
         sys_user.view_confidential = true
     )
     AND
