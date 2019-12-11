@@ -1,4 +1,4 @@
-# WIP. refer to the setup guide from the yf team.
+# WIP. Refer to the setup guide from the yf team.
 
 ### Admin Configuration 
 - Select _Administration > Configuration_ from the hamburger menu
