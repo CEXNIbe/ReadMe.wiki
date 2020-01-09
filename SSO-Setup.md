@@ -7,6 +7,9 @@ Created from this [confluence sso Documentation](https://i-sight.atlassian.net/w
 
 #### `server.env` variables
 ```bash
+# v5 projects
+SAML_AUTH_ENABLED=true
+
 # Add the domain of SAML_WSFED_IDENTITY_PROVIDER_URL to the allowed referrers (e.g. https://shbqa.ais.edu/some.path)
 ALLOWED_REFERERS=https://<client>.i-sight.com,https://shbqa.ais.edu
 
