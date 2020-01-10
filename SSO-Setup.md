@@ -1,5 +1,22 @@
 ## v5 SSO Setup
 [v5 sso development guide](https://i-sight.atlassian.net/wiki/spaces/DKB/pages/696057919/SSO+Development+Guide)
+#### Code Changes
+Project [configuration](https://github.com/i-Sight/config_urac_v5/pull/16)
+
+#### Environment variables
+```bash
+LOG_SSO=true
+SAML_TYPE=wsfed
+WSFED_AUTH_ENABLED=true
+ALLOWED_REFERERS=**<app>**.i-sightuat.com,**<IDENTITY_PROVIDER DOMAIN>**
+WSFED_IDENTITY_PROVIDER_URL=**<IDENTITY_PROVIDER>**
+WSFED_REALM=https://**<app>**.i-sightuat.com
+WSFED_CERT=**<CERT>**
+```
+
+#### Testing locally
+[Confluence doc](https://i-sight.atlassian.net/wiki/spaces/DKB/pages/696025112/Testing+SSO+Locally) with local testing instructions
+
 
 ## v4 SSO Setup
 
