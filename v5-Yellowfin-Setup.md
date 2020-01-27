@@ -135,23 +135,6 @@ FROM vw_sys_associatedloan
   * Use `<Project Name> MasterView`
   * Hit `Save & Publish`
 
-### Roles
-* Click on Add, use the following images to create one user, then copy that user into the other roles
-  * `<Project Name> System Administrator`, `<Project Name> Case Manager`, `<Project Name> Analyst`, `<Project Name> Read-Only`
-
-[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/General.png|alt=General]]
-[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Dashboard.png|alt=General]]
-[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Report-Builder.png|alt=General]]
-[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Report-Menu.png|alt=General]]
-[[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Administration.png|alt=General]]
-
-
-### Users
-* Add User
-* Inspect the User Role dropdown
-* Right click Copy > Copy Outer html
-* Edit `options.yellowfin` push and rebuild project
-
 ### Data Sources (Access Filters)
 * Edit the create statement below to match your acl, and paste it in your database.
 ```sql
