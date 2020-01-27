@@ -1,16 +1,16 @@
 # WIP. Refer to the setup guide from the yf team.
 
-### Admin Configuration 
+## Admin Configuration 
 - Select _Administration > Configuration_ from the hamburger menu
 - Edit the highlighted values to match image
 [[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Configuration.png|alt=Configuration]]
 - Under _Language Settings_, check _Multi-language deployment_ and add English
 [[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/Language-Configuration.png|alt=Configuration]]
 
-### Administration Console
+## Administration Console
 Select _Admin Console_ from the hamburger menu
 
-#### Content Folders
+### Content Folders
 * Create `<Project Name> Reporting`
   * Folder hierarchy: `Top Level`
 * Create `Active Reports`
@@ -22,19 +22,19 @@ Select _Admin Console_ from the hamburger menu
   * Folder hierarchy: `<Project Name> Reporting`
   * Under Advanced settings, check `Default View Folder`
 
-#### Data Sources
+### Data Sources
 * Add >> Database
 * Name: `Project Name`
 * Database Type: `PostgreSQL`
 * Fill in DB info from server.env
 * Click on drop arrow, then Test Connection
-* If successful, select Create Views
+* If successful, select `Create Views`
 * View Type: `Multiple Tables`
 * Select `Edit View`
 
-#### Drag and drop view
+### Views
 ##### Get username function
-  * Add the following function the database
+  * Add the `getusernamefromid` function directly to the database
 ```SQL
 CREATE FUNCTION getusernamefromid(user_id text)
 RETURNS text AS
@@ -48,9 +48,10 @@ END;$BODY$
 LANGUAGE plpgsql VOLATILE
 COST 100;
 ```
-##### Model
-* Drag sys_case to the view & click on the gear icon
-* Under Table Options, click on column and select the columns to report on
+##### Drag and drop view
+* In v5 we use the views not table, so in place of `sys_case` we use `vw_sys_case` instead.
+* Drag `vw_sys_case` to the view & click on the gear icon
+* Under `Table Options`, click on column and select the columns to report on
 * Get the list of arrays & multi-lists from the database. These are the columns to create virtual tables for
 ```sql
 -- Lists all the multi values, with the table_name
@@ -68,7 +69,7 @@ ORDER BY table_name, column_name;
 ```sql
 select id, context_yellowfin_username, getusernamefromid(unnest(vw_sys_case.investigative_team_members)) as investigative_team_members from vw_sys_case
 ```
-* Outer join from sys_case to virtual table id equal id
+* Outer join from vw_sys_case to virtual table id equal id
 * Add child doc tables (`Note`, `Party`, `Todo`)
 * Outer join from sys_case to child tables on id equals case_id
 * Check all tables have the properties checked.
