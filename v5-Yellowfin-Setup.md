@@ -35,7 +35,7 @@ Select _Admin Console_ from the hamburger menu
 ##### Creating Joins
 In v5 we use the views not table, so in place of `sys_case` we use `vw_sys_case` instead
 * Drag `vw_sys_case`, `vw_sys_party`, `vw_sys_todo`, `vw_sys_note` and custom child docs to the view
-* Click on the new join button on `vw_sys_case` to join from the case to each child docs
+* Click on the new join button on `vw_sys_case` to join from the case to each child doc
 * Add the two joins as seen in the image below, on:
   * `vw_sys_case.id`=`vw_sys_childdoc.caseid`
   * `vw_sys_case.context_yellowfin_username`=`vw_sys_childdoc.context_yellowfin_username`
