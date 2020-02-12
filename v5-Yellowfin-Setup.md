@@ -105,7 +105,7 @@ FROM vw_sys_case
 ```
   * Create a join from the parent to the arrays table, see image below
 [[https://github.com/CEXNIbe/ReadMe/blob/master/yf-images/SYS_CASE_ARRAYS.png|alt=SYS_CASE_ARRAYS]]
-  * For each `_ARRAYS` table check the columns, excluding id & context_yellowfin_username
+  * For each `_ARRAYS` table check the columns, excluding `id` & `context_yellowfin_username`
 
 * Uncheck the id fields
   * Run the following script in the i-Sight database to get the list of id fields
