@@ -97,7 +97,6 @@ table_name, column_name;
     * See some `VW_SYS_CASE_ARRAYS` template query below (You do not need the getusernamefromid function for non id fields)
 ```sql
 -- VW_SYS_CASE_ARRAYS
--- TODO: Check if the getusername -> unnest sequence here is right
 SELECT
 id,
 context_yellowfin_username,
