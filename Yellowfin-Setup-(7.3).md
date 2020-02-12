@@ -64,10 +64,11 @@ ORDER BY table_name, column_name;
 * For each multilist, drag in Virtual table
   * Sample SQL, replace the column with right name
 ```sql
--- Use table name: sys_case_investigative_team_members
+-- Sample field
+-- Use table name: sys_case_case_type
 select id, unnest(sys_case.case_type) as case_type from sys_case
 
--- ID FIELDS
+-- Sample ID FIELD
 select id, getusernamefromid(unnest(sys_case.investigative_team_members)) as investigative_team_members from sys_case
 ```
 * Outer join from sys_case to virtual table id equal id
