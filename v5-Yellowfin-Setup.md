@@ -170,7 +170,7 @@ getusernamefromid(vw_sys_todo.assigned_by) as assigned_by,
 getusernamefromid(vw_sys_todo.closed_by) as closed_by,
 getusernamefromid(vw_sys_todo.created_by) as created_by,
 getusernamefromid(vw_sys_todo.last_updated_by) as last_updated_by,
-getusernamefromid(vw_sys_todo.responsible) as responsible,
+getusernamefromid(vw_sys_todo.responsible) as responsible
 FROM VW_SYS_TODO
 ```
   * Create a join from the parent to the ids table, see image below
