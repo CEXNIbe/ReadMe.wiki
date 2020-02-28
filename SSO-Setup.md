@@ -46,6 +46,9 @@ SAML_WSFED_CERT=<CERTIFICATE_FROM_CLIENT_FILE>
 SAML_WSFED_SIGNING_KEY_KEY_FILE=/etc/cert/i-sightuat_com.key
 SAML_WSFED_SIGNING_KEY_CERT_FILE=/etc/cert/star_i-sightuat_com.pem
 SAML_WSFED_DECRYPTION_KEY_FILE=/etc/cert/i-sightuat_com.key
+
+## sp initiated. (the first request should be a post not a get)
+SAML_WSFED_PROTOCOL_BINDING=urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST
 ```
 
 ## Create logs in containers before testing out SSO
