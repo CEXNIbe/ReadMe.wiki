@@ -40,8 +40,6 @@ YF_USER=
 YF_PASSWORD=
 YF_ORG_ID=1
 YF_ORG=<org code>
-YELLOWFIN_IP=copy
-YELLOWFIN_PORT=copy
 ```
 
 Delete the isight2 account
