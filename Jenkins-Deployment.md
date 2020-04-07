@@ -33,15 +33,15 @@ Build Project
 
 Production
 ```
-YF_ENABLED=
-YF_URL=
-YF_URL_SVC=
+YF_ENABLED=true
+YF_URL=<report server>
+YF_URL_SVC=<report server>
 YF_USER=
 YF_PASSWORD=
-YF_ORG_ID=
-YF_ORG=
-YELLOWFIN_IP=
-YELLOWFIN_PORT=
+YF_ORG_ID=1
+YF_ORG=<org code>
+YELLOWFIN_IP=copy
+YELLOWFIN_PORT=copy
 ```
 
 Delete the isight2 account
