@@ -43,3 +43,8 @@ YF_ORG=
 YELLOWFIN_IP=
 YELLOWFIN_PORT=
 ```
+
+Delete the isight2 account
+```sql
+update sys_user set deleted_date=now(), sys_active=false where nick='isight2';
+```
