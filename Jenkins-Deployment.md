@@ -11,13 +11,15 @@ Download the word document from the IT Service Request.
 | BYPASS_TAG.    | uncheck to create a tag from branch GIT_BRANCH |
 | GIT_BRANCH     | The branch to create a tag from                |
 | TASK           | Other                                          |
-| PRERUN_SCRIPTS | Leave Blank                                    |
 
-**POSTRUN_SCRIPTS**: 
+**PRERUN_SCRIPTS**: 
 ```bash
 export NODE_ENV=development
 make breakdown
 make setup
+```
+**POSTRUN_SCRIPTS**: 
+```bash
 make create-sample-users
 
 # Round 2 & Beyound
