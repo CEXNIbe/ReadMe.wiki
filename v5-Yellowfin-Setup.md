@@ -108,7 +108,7 @@ FROM vw_sys_case
   * For each `_ARRAYS` table check the columns, excluding `id` & `context_yellowfin_username`
 
 * Uncheck the id fields
-  * Run the following script in the i-Sight database to get the list of id fields
+* Run the following script in the i-Sight database to get the list of id fields
 
 ###### id fields function
 ```sql
@@ -233,60 +233,59 @@ WHERE yellowfin_username != '' OR yellowfin_username IS NOT NULL
   - `node path/to/js/file.js path/to/translation/file.csv`
 
 ```js
-var _ = require('lodash');
-var fs = require('fs');
-var reader = require('buffered-reader');
-var knex = require('isight/services/db.js');
+/* eslint-disable no-console */
+const _ = require('lodash');
+const fs = require('fs');
+const reader = require('buffered-reader');
+const knex = require('isight/services/db.js');
 
-var outputData = [];
-var missingData = [];
-
+const outputData = [];
+const missingData = [];
 if (process.argv.length < 3) {
 	console.log('ex. node script/translate-yf.js <input_file> <language>');
 	process.exit(0);
 }
-
-var input = process.argv[2];
-var locale = process.argv[3] || 'en_US';
-
+const input = process.argv[2];
+const locale = process.argv[3] || 'en_US';
 knex('sys_translation')
 	.select('value', 'key')
 	.where('locale', locale)
-	.then(function(translations) {
-		new reader.DataReader(input, { encoding: 'utf8' }).
-			on('error', function(error) {
+	.then((translations) => {
+		new reader.DataReader(input, { encoding: 'utf8' })
+			.on('error', (error) => {
 				console.log(error);
-		}).
-		on('line', function(row) {
-			var rowData = row.split(',');
-			var field = rowData.length >= 4 ? rowData[3] : null;
-			var isValid = rowData && rowData[1] === 'VIEWFIELDNAME' &&
-				field && field.indexOf(' ') === -1 && !/[A-Z]/.test(field[0]);
-			if (isValid) {
-				var translation = _.result(_.find(translations, (t) => t.key === _.camelCase(field).toLowerCase()), 'value');
-			if (translation) {
-				if (rowData.length >= 5) {
-					rowData[4] = translation;
-				} else {
-					rowData.push(translation);
+			})
+			.on('line', (row) => {
+				const rowData = row.split(',');
+				const field = rowData.length >= 4 ? rowData[3] : null;
+				const isValid = rowData && rowData[1] === 'VIEWFIELDNAME'
+				&& field && field.indexOf(' ') === -1 && !/[A-Z]/.test(field[0]);
+				if (isValid) {
+					const translation = _.result(_.find(translations, t => t.key === _.camelCase(field).toLowerCase()), 'value');
+					if (translation) {
+						if (rowData.length >= 5) {
+							rowData[4] = `"${translation}"`;
+						} else {
+							rowData.push(`"${translation}"`);
+						}
+					} else {
+						missingData.push(field);
+					}
 				}
-			} else {
-				missingData.push(field);
-			}
-		}
-		outputData.push(rowData);
-	}).
-	on('end', function() {
-		var stream = fs.createWriteStream(input);
-		stream.once('open', function() {
-			_.each(outputData, function(line) {
-				stream.write(line.join() + '\n');
-			});
-			stream.end();
-		});
-		console.log(' >>', input, 'updated.');
-		console.log('No translations were found for the following fields:\n', missingData.join(', '));
-	}).
-	read();
-});
+				outputData.push(rowData);
+			})
+			.on('end', () => {
+				const stream = fs.createWriteStream(input);
+				stream.once('open', () => {
+					_.each(outputData, (line) => {
+						stream.write(`${line.join()}\n`);
+					});
+					stream.end(null, () => process.exit());
+				});
+				console.log(' >>', input, 'updated.');
+				console.log('No translations were found for the following fields:\n', missingData.join(', '));
+			})
+			.read();
+	});
+
 ```
