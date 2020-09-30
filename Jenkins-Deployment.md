@@ -12,24 +12,24 @@ Download the word document from the IT Service Request.
 | GIT_BRANCH     | The branch to create a tag from                |
 | TASK           | Other                                          |
 
-**PRERUN_SCRIPTS**: 
-```bash
-export NODE_ENV=development
-make breakdown
-make setup
-```
 **POSTRUN_SCRIPTS**: 
 ```bash
-make create-sample-users
-
-# Round 2 & Beyound
 export NODE_ENV=development
-make users-export
 make breakdown
 make setup
 make create-sample-users
-make users-import
 ```
+
+**ENV**: 
+```bash
+ALLOWED_REFERERS=appName.i-sight.com
+# add as needed
+USAGE_SEAT_LIMIT=9
+USAGE_STORAGE_LIMIT=10
+USAGE_START_YEAR=202x
+USAGE_START_MONTH=1-12
+```
+
 Build Project
 
 
