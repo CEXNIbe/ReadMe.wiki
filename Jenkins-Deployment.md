@@ -24,7 +24,7 @@ make create-sample-users
 ```bash
 ALLOWED_REFERERS=appName.i-sight.com
 # add as needed
-USAGE_SEAT_LIMIT=9
+USAGE_SEAT_LIMIT=5
 USAGE_STORAGE_LIMIT=10
 USAGE_START_YEAR=202x
 USAGE_START_MONTH=1-12
