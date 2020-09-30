@@ -28,13 +28,8 @@ USAGE_SEAT_LIMIT=9
 USAGE_STORAGE_LIMIT=10
 USAGE_START_YEAR=202x
 USAGE_START_MONTH=1-12
-```
 
-Build Project
-
-
-Production
-```
+# prod only
 YF_ENABLED=true
 YF_URL=<report server>
 YF_URL_SVC=<report server>
